@@ -7,6 +7,7 @@ import {
   ChevronRight,
   ClipboardList,
   HeartHandshake,
+  MessageCircle,
   UserPlus,
   Users,
   Wallet,
@@ -54,6 +55,22 @@ export default async function ParentHomePage() {
   return (
     <div className="space-y-6 sm:space-y-8">
       <PageHeader icon={HeartHandshake} title={t("title")} description={t("description")} />
+
+      {/* The weekly WhatsApp report is the headline benefit for parents */}
+      <div className="flex flex-col gap-4 rounded-2xl border border-[#25D366]/30 bg-gradient-to-br from-[#25D366]/10 via-card to-card p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-start gap-4">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#25D366] text-white shadow-sm">
+            <MessageCircle className="h-6 w-6" aria-hidden="true" />
+          </span>
+          <div>
+            <h2 className="font-bold">{t("weeklyTitle")}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{t("weeklyDesc")}</p>
+          </div>
+        </div>
+        <Button asChild variant="outline" className="shrink-0">
+          <Link href="/parent/reports">{t("weeklyCta")}</Link>
+        </Button>
+      </div>
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <StatCard label={t("stats.children")} value={numFmt.format(children.length)} icon={Users} tone="primary" />

@@ -4706,7 +4706,10 @@
       "emptyDescription": "Add your child with the link code shown in their account to follow their progress.",
       "viewDetails": "View details",
       "addTitle": "Add a child",
-      "addDescription": "Link your child's account using their code."
+      "addDescription": "Link your child's account using their code.",
+      "weeklyTitle": "Your weekly report on WhatsApp",
+      "weeklyDesc": "Every week you get a WhatsApp summary of your child attendance, grades and homework. Open the full reports here any time.",
+      "weeklyCta": "View reports"
     },
     "indicators": {
       "progress": "Average progress in {count, plural, =0 {no courses} one {# course} other {# courses}}",
