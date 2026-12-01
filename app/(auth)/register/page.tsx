@@ -36,7 +36,10 @@ export default function RegisterPage() {
 
   // Weekly-report links for guardians open /register?role=parent.
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get("role") === "parent") setUserType("parent")
+    const role = new URLSearchParams(window.location.search).get("role")
+    if (role === "parent") setUserType("parent")
+    // The homepage "try as a teacher" call-to-action opens the teacher application.
+    if (role === "instructor") setUserType("instructor")
   }, [])
 
   const registerSchema = z

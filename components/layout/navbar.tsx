@@ -34,6 +34,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Tip } from "@/components/ui/tooltip"
 import { AvatarName } from "@/components/shared/avatar-name"
 import { cn, getInitials } from "@/lib/utils"
+import { dashboardPathForRole } from "@/lib/dashboard-path"
 
 /** Brand mark shared by the navbar and footer. */
 export function BrandLogo({ className }: { className?: string }) {
@@ -161,19 +162,8 @@ export function Navbar() {
     window.location.reload()
   }
 
-  const getDashboardLink = () => {
-    if (!session?.user) return "/login"
-    switch (session.user.role) {
-      case "ADMIN":
-        return "/admin"
-      case "INSTRUCTOR":
-        return "/instructor"
-      case "PARENT":
-        return "/parent"
-      default:
-        return "/student"
-    }
-  }
+  const getDashboardLink = () =>
+    session?.user ? dashboardPathForRole(session.user.role) : "/login"
 
   return (
     <header
