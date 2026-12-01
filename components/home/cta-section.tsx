@@ -2,9 +2,11 @@
 
 import Link from "next/link"
 import { useTranslations } from "next-intl"
-import { motion } from "framer-motion"
 import { ArrowRight, Sparkles } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { Magnetic } from "@/components/motion/magnetic"
+import { Reveal } from "@/components/motion/reveal"
+import { TextReveal } from "@/components/motion/text-reveal"
 
 export function CTASection() {
   const t = useTranslations()
@@ -12,51 +14,48 @@ export function CTASection() {
   return (
     <section className="py-16 md:py-24">
       <div className="container">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-violet-600 p-8 text-center text-white md:p-16"
-        >
-          {/* Background decoration */}
-          <div className="absolute inset-0 -z-0">
-            <div className="absolute top-0 start-1/4 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
-            <div className="absolute bottom-0 end-1/4 h-72 w-72 rounded-full bg-white/10 blur-3xl" />
-          </div>
-
-          <div className="relative z-10">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 backdrop-blur-sm">
-              <Sparkles className="h-5 w-5" />
-              <span>{t("home.cta.badge")}</span>
+        <Reveal y={36} duration={1}>
+          <div className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-violet-600 p-8 text-center text-white shadow-glow-lg md:p-16">
+            {/* Drifting light + dotted texture */}
+            <div aria-hidden="true" className="aurora pointer-events-none absolute inset-0 -z-10">
+              <span className="aurora-blob" style={{ width: "28rem", height: "28rem", top: "-10rem", insetInlineStart: "10%", background: "radial-gradient(closest-side, rgba(255,255,255,.28), transparent)", animation: "aurora-a 18s ease-in-out infinite alternate" }} />
+              <span className="aurora-blob" style={{ width: "24rem", height: "24rem", bottom: "-12rem", insetInlineEnd: "5%", background: "radial-gradient(closest-side, rgba(255,255,255,.22), transparent)", animation: "aurora-b 22s ease-in-out infinite alternate" }} />
             </div>
+            <div aria-hidden="true" className="absolute inset-0 -z-10 opacity-30 [background-image:radial-gradient(rgba(255,255,255,.35)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]" />
 
-            <h2 className="mx-auto mb-6 max-w-3xl text-3xl font-bold md:text-5xl">
-              {t("home.cta.title")}
-            </h2>
+            <div className="relative">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 backdrop-blur-sm">
+                <Sparkles className="h-5 w-5" aria-hidden="true" />
+                <span>{t("home.cta.badge")}</span>
+              </div>
 
-            <p className="mx-auto mb-8 max-w-2xl text-lg text-white/80 md:text-xl">
-              {t("home.cta.subtitle")}
-            </p>
+              <TextReveal
+                as="h2"
+                trigger="scroll"
+                text={t("home.cta.title")}
+                className="mx-auto mb-6 block max-w-3xl text-balance text-3xl font-bold leading-snug md:text-5xl"
+              />
 
-            <div className="flex flex-col justify-center gap-4 sm:flex-row">
-              <Button size="xl" variant="secondary" className="shadow-elevated" asChild>
-                <Link href="/register">
-                  {t("auth.register")}
-                  <ArrowRight className="h-5 w-5 rtl:rotate-180" />
-                </Link>
-              </Button>
-              <Button
-                size="xl"
-                variant="outline"
-                className="border-white bg-transparent text-white hover:bg-white hover:text-primary"
-                asChild
-              >
-                <Link href="/courses">{t("hero.exploreCoures")}</Link>
-              </Button>
+              <p className="mx-auto mb-8 max-w-2xl text-lg text-white/85 md:text-xl">{t("home.cta.subtitle")}</p>
+
+              <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
+                <Magnetic>
+                  <Button size="xl" variant="secondary" className="shadow-elevated" asChild>
+                    <Link href="/register">
+                      {t("auth.register")}
+                      <ArrowRight className="h-5 w-5 rtl:rotate-180" />
+                    </Link>
+                  </Button>
+                </Magnetic>
+                <Magnetic>
+                  <Button size="xl" variant="outline" className="border-white/80 bg-transparent text-white hover:bg-white hover:text-primary" asChild>
+                    <Link href="/courses">{t("hero.exploreCoures")}</Link>
+                  </Button>
+                </Magnetic>
+              </div>
             </div>
           </div>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   )

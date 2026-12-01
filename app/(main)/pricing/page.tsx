@@ -5,6 +5,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Check, X, Star, Zap, Crown, Sparkles } from "lucide-react"
+import { PageHero } from "@/components/shared/page-hero"
+import { Reveal } from "@/components/motion/reveal"
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("pricing")
@@ -111,27 +113,20 @@ export default async function PricingPage() {
   ]
 
   return (
-    <div className="min-h-screen py-12">
-      <div className="container mx-auto px-4">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold mb-4">{t("title")}</h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            {t("description")}
-          </p>
-        </div>
-
+    <div className="min-h-screen">
+      <PageHero align="center" title={t("title")} description={t("description")} />
+      <div className="container mx-auto px-4 pb-12 pt-4">
         {/* Pricing Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <Reveal stagger={0.1} y={30} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
           {plans.map((plan) => {
             const Icon = plan.icon
             return (
+              <div key={plan.id} data-reveal-item className="h-full">
               <Card
-                key={plan.id}
-                className={`relative overflow-hidden ${
+                className={`relative h-full overflow-hidden ${
                   plan.popular
-                    ? "border-primary shadow-lg scale-105"
-                    : "hover:shadow-md"
+                    ? "border-primary shadow-glow-lg lg:scale-105"
+                    : "hover:-translate-y-1 hover:border-primary/40 hover:shadow-elevated"
                 } transition-all duration-300`}
               >
                 {plan.popular && (
@@ -209,9 +204,10 @@ export default async function PricingPage() {
                   </Button>
                 </CardContent>
               </Card>
+              </div>
             )
           })}
-        </div>
+        </Reveal>
 
         {/* FAQ Section */}
         <div className="max-w-3xl mx-auto">

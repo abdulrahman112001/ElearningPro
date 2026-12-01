@@ -40,7 +40,7 @@ export function EmptyState({
         className
       )}
     >
-      <div className="relative mb-1">
+      <div className="animate-float-slow relative mb-1">
         <div
           aria-hidden="true"
           className="absolute inset-0 scale-150 rounded-full bg-primary/5 blur-xl"

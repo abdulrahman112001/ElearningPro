@@ -9,6 +9,10 @@ import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Star, Users, BookOpen, Award } from "lucide-react"
 import { getInitials } from "@/lib/utils"
+import { PageHero } from "@/components/shared/page-hero"
+import { Reveal } from "@/components/motion/reveal"
+import { SpotlightCard } from "@/components/motion/spotlight-card"
+import { EmptyState } from "@/components/shared/empty-state"
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("instructors")
@@ -86,22 +90,16 @@ export default async function InstructorsPage() {
   })
 
   return (
-    <div className="min-h-screen py-12">
-      <div className="container mx-auto px-4">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold mb-4">{t("title")}</h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            {t("description")}
-          </p>
-        </div>
-
+    <div className="min-h-screen">
+      <PageHero align="center" title={t("title")} description={t("description")} />
+      <div className="container mx-auto px-4 pb-12 pt-4">
         {/* Instructors Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <Reveal stagger={0.07} y={26} className="flex flex-wrap justify-center gap-6">
           {instructorsWithStats.map((instructor) => (
+            <div key={instructor.id} data-reveal-item className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(33.333%-1rem)] xl:w-[calc(25%-1.125rem)]">
+            <SpotlightCard tilt={3} className="h-full rounded-xl">
             <Card
-              key={instructor.id}
-              className="hover:shadow-lg transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+              className="h-full overflow-hidden transition-[box-shadow,border-color] duration-300 hover:border-primary/40 hover:shadow-elevated"
             >
               <CardContent className="p-6 text-center">
                 {/* Avatar */}
@@ -165,18 +163,14 @@ export default async function InstructorsPage() {
                 </Button>
               </CardContent>
             </Card>
+            </SpotlightCard>
+            </div>
           ))}
-        </div>
+        </Reveal>
 
         {/* Empty State */}
         {instructorsWithStats.length === 0 && (
-          <div className="text-center py-16">
-            <Award className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-xl font-semibold mb-2">{t("noInstructors")}</h3>
-            <p className="text-muted-foreground">
-              {t("noInstructorsDescription")}
-            </p>
-          </div>
+          <EmptyState icon={Award} title={t("noInstructors")} description={t("noInstructorsDescription")} />
         )}
       </div>
     </div>

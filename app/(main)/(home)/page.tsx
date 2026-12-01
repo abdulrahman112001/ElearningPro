@@ -1,26 +1,28 @@
-import { Suspense } from "react"
 import { HeroSection } from "@/components/home/hero-section"
+import { StatsSection } from "@/components/home/stats-section"
 import { FeaturedCourses } from "@/components/home/featured-courses"
 import { CategoriesSection } from "@/components/home/categories-section"
-import { StatsSection } from "@/components/home/stats-section"
+import { HowItWorks } from "@/components/home/how-it-works"
+import { FeaturesSection } from "@/components/home/features-section"
 import { TopInstructors } from "@/components/home/top-instructors"
 import { TestimonialsSection } from "@/components/home/testimonials-section"
 import { CTASection } from "@/components/home/cta-section"
-import { LoadingSpinner } from "@/components/ui/loading-spinner"
+import { getHomeData } from "@/lib/home-data"
 
-export default function HomePage() {
+export default async function HomePage() {
+  // Public, read-only data (cached for 5 minutes, see lib/home-data.ts)
+  const data = await getHomeData()
+
   return (
     <div className="flex flex-col">
-      <HeroSection />
-      <StatsSection />
-      <Suspense fallback={<LoadingSpinner />}>
-        <FeaturedCourses />
-      </Suspense>
-      <CategoriesSection />
-      <Suspense fallback={<LoadingSpinner />}>
-        <TopInstructors />
-      </Suspense>
-      <TestimonialsSection />
+      <HeroSection course={data.courses[0] ?? null} />
+      <StatsSection stats={data.stats} />
+      <FeaturedCourses courses={data.courses} />
+      <CategoriesSection categories={data.categories} />
+      <HowItWorks />
+      <FeaturesSection />
+      <TopInstructors instructors={data.instructors} />
+      <TestimonialsSection reviews={data.reviews} />
       <CTASection />
     </div>
   )

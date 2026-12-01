@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation"
 import { useLocale, useTranslations } from "next-intl"
 import { useTheme } from "next-themes"
 import { useSession, signOut } from "next-auth/react"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
   Menu,
   X,
@@ -31,6 +31,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Tip } from "@/components/ui/tooltip"
 import { AvatarName } from "@/components/shared/avatar-name"
 import { cn, getInitials } from "@/lib/utils"
 
@@ -52,6 +53,69 @@ const iconButton =
   "h-9 w-9 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
 const toggleButton =
   "h-8 w-8 rounded-full text-muted-foreground hover:bg-background hover:text-foreground hover:shadow-sm"
+
+/**
+ * Desktop links with a pill that glides to whichever link is hovered or
+ * focused and fades out when the pointer leaves. Transform + opacity only.
+ */
+function DesktopNav({
+  links,
+  isActive,
+  className,
+}: {
+  links: { href: string; label: string }[]
+  isActive: (href: string) => boolean
+  className?: string
+}) {
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const [pill, setPill] = useState<{ x: number; w: number } | null>(null)
+
+  const moveTo = (el: HTMLElement) => {
+    const wrap = wrapRef.current
+    if (!wrap) return
+    const a = wrap.getBoundingClientRect()
+    const b = el.getBoundingClientRect()
+    setPill({ x: b.left - a.left, w: b.width })
+  }
+
+  return (
+    <div
+      ref={wrapRef}
+      onMouseLeave={() => setPill(null)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node)) setPill(null)
+      }}
+      className={cn("relative hidden items-center gap-1 lg:flex", className)}
+    >
+      <span
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute left-0 top-1/2 h-9 rounded-full bg-muted transition-[transform,width,opacity] duration-300 ease-out motion-reduce:transition-none",
+          pill ? "opacity-100" : "opacity-0"
+        )}
+        style={{ transform: `translate3d(${pill?.x ?? 0}px, -50%, 0)`, width: pill?.w ?? 0 }}
+      />
+      {links.map((link) => {
+        const active = isActive(link.href)
+        return (
+          <Link
+            key={link.href}
+            href={link.href}
+            aria-current={active ? "page" : undefined}
+            onMouseEnter={(e) => moveTo(e.currentTarget)}
+            onFocus={(e) => moveTo(e.currentTarget)}
+            className={cn(
+              "relative z-10 inline-flex h-9 items-center rounded-full px-3.5 text-sm font-medium transition-colors",
+              active ? "bg-primary/10 text-primary" : "text-muted-foreground hover:text-foreground"
+            )}
+          >
+            {link.label}
+          </Link>
+        )
+      })}
+    </div>
+  )
+}
 
 const DASHBOARD_PREFIXES = ["/student", "/instructor", "/admin"]
 
@@ -143,42 +207,24 @@ export function Navbar() {
         </div>
 
         {/* Desktop Navigation */}
-        <div
-          className={cn(
-            "hidden items-center gap-1 lg:flex",
-            isDashboard ? "lg:ms-3" : "ms-4"
-          )}
-        >
-          {navLinks.map((link) => {
-            const active = isLinkActive(link.href)
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                aria-current={active ? "page" : undefined}
-                className={cn(
-                  "inline-flex h-9 items-center rounded-full px-3.5 text-sm font-medium transition-colors",
-                  active
-                    ? "bg-primary/10 text-primary"
-                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                )}
-              >
-                {link.label}
-              </Link>
-            )
-          })}
-        </div>
+        <DesktopNav
+          links={navLinks}
+          isActive={isLinkActive}
+          className={isDashboard ? "lg:ms-3" : "ms-4"}
+        />
 
         {/* Search */}
         <div className="ms-auto hidden w-full max-w-xs flex-1 md:flex xl:max-w-sm">
-          <div className="relative w-full">
+          <form action="/courses" method="get" role="search" className="relative w-full">
             <Search className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
+              name="search"
+              type="search"
               placeholder={t("hero.searchPlaceholder")}
               aria-label={t("common.search")}
               className="h-9 rounded-full border-border/60 bg-muted/50 pe-4 ps-10 shadow-none transition-colors placeholder:text-muted-foreground/80 hover:bg-muted focus-visible:border-input focus-visible:bg-background"
             />
-          </div>
+          </form>
         </div>
 
         {/* End Section */}
@@ -197,6 +243,7 @@ export function Navbar() {
 
           {/* Theme + language: one segmented pill */}
           <div className="flex h-9 items-center gap-0.5 rounded-full border border-border/60 bg-muted/50 p-0.5">
+            <Tip label={t("a11y.toggleTheme")}>
             <Button
               variant="ghost"
               size="icon"
@@ -208,6 +255,8 @@ export function Navbar() {
               <Moon className="absolute h-4 w-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
               <span className="sr-only">{t("a11y.toggleTheme")}</span>
             </Button>
+            </Tip>
+            <Tip label={t("a11y.switchLanguage")}>
             <Button
               variant="ghost"
               size="icon"
@@ -217,6 +266,7 @@ export function Navbar() {
             >
               <Globe className="h-4 w-4" />
             </Button>
+            </Tip>
           </div>
 
           {/* User Menu */}
@@ -326,15 +376,17 @@ export function Navbar() {
       {isSearchOpen && (
         <div className="animate-slide-down border-t bg-background/95 md:hidden">
           <div className="container py-3">
-            <div className="relative">
+            <form action="/courses" method="get" role="search" className="relative">
               <Search className="pointer-events-none absolute start-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
+                name="search"
+                type="search"
                 placeholder={t("hero.searchPlaceholder")}
                 aria-label={t("common.search")}
                 className="h-10 bg-muted/60 pe-4 ps-9"
                 autoFocus
               />
-            </div>
+            </form>
           </div>
         </div>
       )}
@@ -343,15 +395,16 @@ export function Navbar() {
       {isMenuOpen && (
         <div className="animate-slide-down border-t bg-background/95 shadow-elevated lg:hidden">
           <div className="container space-y-1 py-3">
-            {navLinks.map((link) => {
+            {navLinks.map((link, index) => {
               const active = isLinkActive(link.href)
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   aria-current={active ? "page" : undefined}
+                  style={{ animationDelay: `${index * 45}ms` }}
                   className={cn(
-                    "flex h-11 items-center rounded-md px-3 text-sm font-medium transition-colors",
+                    "animate-fade-up flex h-11 items-center rounded-md px-3 text-sm font-medium transition-colors",
                     active
                       ? "bg-primary/10 text-primary"
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"

@@ -55,7 +55,7 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "group relative overflow-hidden rounded-lg border bg-card p-4 text-card-foreground shadow-soft transition-shadow hover:shadow-elevated sm:p-5",
+        "group relative overflow-hidden rounded-lg border bg-card p-4 text-card-foreground shadow-soft transition-[box-shadow,transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-elevated sm:p-5",
         className
       )}
     >
@@ -64,7 +64,7 @@ export function StatCard({
         {Icon && (
           <div
             className={cn(
-              "flex h-9 w-9 shrink-0 items-center justify-center rounded-md sm:h-10 sm:w-10",
+              "flex h-9 w-9 shrink-0 items-center justify-center rounded-md transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6 sm:h-10 sm:w-10",
               toneStyles[tone].icon
             )}
           >

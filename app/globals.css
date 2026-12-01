@@ -398,6 +398,249 @@ input[type="password"]::-webkit-clear-button {
   pointer-events: none;
 }
 
+/* =====================================================================
+   Motion system
+   ---------------------------------------------------------------------
+   Scroll/entrance animations are driven by GSAP (components/motion/*).
+   Content is hidden by CSS only while `html.motion-ok` is set (an inline
+   script in app/layout.tsx adds it unless the user prefers reduced
+   motion). `motion-ready` marks that GSAP loaded; `motion-failsafe`
+   force-shows everything if it never did. Only opacity + transform are
+   ever animated, so nothing moves the layout.
+   ===================================================================== */
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+html.motion-ok [data-reveal],
+html.motion-ok [data-reveal-item],
+html.motion-ok [data-word] {
+  opacity: 0;
+}
+
+html.motion-failsafe [data-reveal],
+html.motion-failsafe [data-reveal-item],
+html.motion-failsafe [data-word] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Lenis smooth scroll (https://github.com/darkroomengineering/lenis) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Route change: content rises into place (transform only during the animation,
+   so `position: fixed` descendants are never trapped afterwards) */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+}
+.page-enter {
+  animation: page-enter 0.5s var(--ease-out-expo) backwards;
+}
+
+/* Animated gradient-mesh backdrop (components/motion/aurora-background.tsx) */
+.aurora-blob {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
+.aurora-blob-1 {
+  width: 46rem;
+  height: 46rem;
+  top: -18rem;
+  inset-inline-start: -10rem;
+  background: radial-gradient(closest-side, hsl(var(--primary) / 0.26), transparent);
+  animation: aurora-a 22s ease-in-out infinite alternate;
+}
+.aurora-blob-2 {
+  width: 40rem;
+  height: 40rem;
+  top: -8rem;
+  inset-inline-end: -8rem;
+  background: radial-gradient(closest-side, hsl(262 80% 62% / 0.22), transparent);
+  animation: aurora-b 27s ease-in-out infinite alternate;
+}
+.aurora-blob-3 {
+  width: 36rem;
+  height: 36rem;
+  bottom: -16rem;
+  inset-inline-start: 30%;
+  background: radial-gradient(closest-side, hsl(173 70% 45% / 0.14), transparent);
+  animation: aurora-c 31s ease-in-out infinite alternate;
+}
+.dark .aurora-blob-1 {
+  background: radial-gradient(closest-side, hsl(var(--primary) / 0.34), transparent);
+}
+.dark .aurora-blob-2 {
+  background: radial-gradient(closest-side, hsl(262 80% 62% / 0.3), transparent);
+}
+@keyframes aurora-a {
+  to {
+    transform: translate3d(8rem, 5rem, 0) scale(1.15);
+  }
+}
+@keyframes aurora-b {
+  to {
+    transform: translate3d(-7rem, 6rem, 0) scale(1.1);
+  }
+}
+@keyframes aurora-c {
+  to {
+    transform: translate3d(-6rem, -4rem, 0) scale(1.2);
+  }
+}
+@media (max-width: 767px) {
+  /* Phones get the static gradient: no continuous animation, less battery */
+  .aurora-blob {
+    animation: none;
+  }
+}
+
+/* Spotlight glow that follows the cursor + optional 3D tilt
+   (components/motion/spotlight-card.tsx) */
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+  --mx: 50%;
+  --my: 50%;
+  --rx: 0deg;
+  --ry: 0deg;
+}
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    hsl(var(--primary) / 0.13),
+    transparent 60%
+  );
+}
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+.spotlight-tilt {
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition:
+    transform 0.3s var(--ease-out-expo),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  will-change: transform;
+}
+@media (hover: none) {
+  .spotlight-card::before {
+    display: none;
+  }
+  .spotlight-tilt {
+    transform: none;
+  }
+}
+
+/* Light sweep across primary buttons on hover */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 40%;
+  background: linear-gradient(105deg, transparent, hsl(0 0% 100% / 0.35), transparent);
+  transform: translateX(-120%) skewX(-18deg);
+  transition: transform 0.7s var(--ease-out-expo);
+  pointer-events: none;
+}
+.btn-shine:hover::after {
+  transform: translateX(520%) skewX(-18deg);
+}
+
+/* Shimmering loading placeholder (ui/skeleton.tsx) */
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: hsl(var(--muted));
+}
+.skeleton-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.06), transparent);
+  animation: skeleton-sweep 1.6s ease-in-out infinite;
+}
+@keyframes skeleton-sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* Gentle idle float for decorative chips and mock cards */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+.animate-float {
+  animation: float-y 6s ease-in-out infinite;
+}
+.animate-float-slow {
+  animation: float-y 9s ease-in-out infinite;
+  animation-delay: -3s;
+}
+
+/* Keyboard users: jump past the navbar */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 0.5rem;
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

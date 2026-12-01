@@ -1,160 +1,166 @@
 "use client"
 
+import dynamic from "next/dynamic"
 import Link from "next/link"
-import { useTranslations } from "next-intl"
-import { motion } from "framer-motion"
-import { Search, Play, ArrowRight, Sparkles, Star } from "lucide-react"
+import { useLocale, useTranslations } from "next-intl"
+import { ArrowRight, ListChecks, Play, Search, ShieldCheck, Sparkles, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { AuroraBackground } from "@/components/motion/aurora-background"
+import { Magnetic } from "@/components/motion/magnetic"
+import { Parallax } from "@/components/motion/parallax"
+import { Reveal } from "@/components/motion/reveal"
+import { TextReveal } from "@/components/motion/text-reveal"
+import { CourseCover } from "@/components/courses/course-cover"
+import type { CourseCardData } from "@/components/courses/course-card"
 
-export function HeroSection() {
+// Canvas effect: separate chunk, desktop only (the component also checks at runtime).
+const Particles = dynamic(() => import("@/components/motion/particles").then((m) => m.Particles), { ssr: false })
+
+export function HeroSection({ course }: { course: CourseCardData | null }) {
   const t = useTranslations()
+  const isEn = useLocale() === "en"
+
+  const courseTitle = course ? (isEn ? course.titleEn || course.titleAr : course.titleAr || course.titleEn) : null
+
+  const chips = [
+    { icon: ShieldCheck, label: t("home.heroChips.video") },
+    { icon: Users, label: t("home.heroChips.parents") },
+    { icon: ListChecks, label: t("home.heroChips.exams") },
+  ]
 
   return (
-    <section className="bg-mesh-brand relative overflow-hidden py-20 md:py-28 lg:py-36">
-      {/* Dotted grid that fades out toward the edges, under the brand glow */}
+    <section className="relative overflow-hidden py-16 md:py-24 lg:py-32">
+      <AuroraBackground />
       <div aria-hidden="true" className="bg-grid-brand bg-grid-fade pointer-events-none absolute inset-0 -z-10" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 hidden lg:block">
+        <Particles />
+      </div>
 
       <div className="container">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Content */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-center lg:text-start"
-          >
-            <div className="eyebrow mx-auto mb-6 lg:mx-0">
-              <Sparkles className="h-4 w-4" />
-              <span>{t("hero.badge")}</span>
-            </div>
+          {/* Copy */}
+          <div className="text-center lg:text-start">
+            <Reveal y={16} duration={0.7}>
+              <div className="eyebrow mx-auto mb-6 lg:mx-0">
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <span>{t("hero.badge")}</span>
+              </div>
+            </Reveal>
 
-            <h1 className="mb-6 text-balance text-4xl font-extrabold leading-[1.2] md:text-5xl lg:text-6xl">
-              <span className="gradient-text">{t("hero.title")}</span>
+            <h1 className="mb-6 text-balance text-4xl font-extrabold leading-[1.25] md:text-5xl lg:text-6xl">
+              <TextReveal text={t("hero.title")} wordClassName="gradient-text" delay={0.1} />
             </h1>
-            <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl lg:mx-0">
-              {t("hero.subtitle")}
-            </p>
 
-            {/* Search Box */}
-            <div className="mx-auto mb-8 flex max-w-xl flex-col gap-3 sm:flex-row lg:mx-0">
-              <div className="relative flex-1">
-                <Search className="pointer-events-none absolute start-3 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  placeholder={t("hero.searchPlaceholder")}
-                  className="h-12 rounded-lg bg-card ps-10 text-base shadow-soft"
-                />
+            <Reveal y={18} delay={0.45} duration={0.8}>
+              <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl lg:mx-0">
+                {t("hero.subtitle")}
+              </p>
+
+              {/* A real GET form: works without JS and feeds the catalogue's ?search= filter */}
+              <form action="/courses" method="get" role="search" className="mx-auto mb-8 flex max-w-xl flex-col gap-3 sm:flex-row lg:mx-0">
+                <div className="relative flex-1">
+                  <Search className="pointer-events-none absolute start-3 top-1/2 z-10 h-5 w-5 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+                  <Input
+                    name="search"
+                    type="search"
+                    aria-label={t("common.search")}
+                    placeholder={t("hero.searchPlaceholder")}
+                    className="h-12 rounded-xl bg-card/90 ps-10 text-base shadow-soft backdrop-blur"
+                  />
+                </div>
+                <Button type="submit" size="lg" className="h-12 rounded-xl">
+                  {t("common.search")}
+                </Button>
+              </form>
+
+              <div className="flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
+                <Magnetic>
+                  <Button size="xl" variant="gradient" className="shadow-glow-lg" asChild>
+                    <Link href="/courses">
+                      {t("hero.exploreCoures")}
+                      <ArrowRight className="h-5 w-5 rtl:rotate-180" />
+                    </Link>
+                  </Button>
+                </Magnetic>
+                <Magnetic>
+                  <Button size="xl" variant="outline" className="bg-card/70 backdrop-blur" asChild>
+                    <Link href="/register">
+                      <Play className="h-5 w-5" />
+                      {t("hero.startLearning")}
+                    </Link>
+                  </Button>
+                </Magnetic>
               </div>
-              <Button size="lg" className="h-12">
-                {t("common.search")}
-              </Button>
-            </div>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
-              <Button size="xl" variant="gradient" className="shadow-glow-lg" asChild>
-                <Link href="/courses">
-                  {t("hero.exploreCoures")}
-                  <ArrowRight className="h-5 w-5 rtl:rotate-180" />
-                </Link>
-              </Button>
-              <Button size="xl" variant="outline" asChild>
-                <Link href="/register">
-                  <Play className="h-5 w-5" />
-                  {t("hero.startLearning")}
-                </Link>
-              </Button>
-            </div>
-
-            {/* Social proof strip */}
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 lg:justify-start">
-              <div className="flex -space-x-3 rtl:space-x-reverse">
-                {["🎓", "👩‍💻", "👨‍🏫", "👩‍🎓"].map((emoji, i) => (
-                  <div
-                    key={i}
-                    className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-background bg-gradient-to-br from-indigo-500 to-violet-600 text-sm shadow-sm"
-                  >
-                    {emoji}
-                  </div>
+              {/* What the platform really offers (no invented numbers) */}
+              <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-medium text-muted-foreground lg:justify-start">
+                {chips.map(({ icon: Icon, label }) => (
+                  <li key={label} className="flex items-center gap-2">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary/10 text-primary">
+                      <Icon className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    {label}
+                  </li>
                 ))}
-              </div>
-              <div className="flex items-center gap-1.5">
-                <div className="flex">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="star-filled h-4 w-4 fill-current" />
-                  ))}
-                </div>
-                <span className="text-sm font-medium text-muted-foreground">
-                  4.9/5 &middot; 50K+ {t("hero.stats.students")}
-                </span>
-              </div>
-            </div>
-          </motion.div>
+              </ul>
+            </Reveal>
+          </div>
 
-          {/* Hero Image */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="relative hidden lg:block"
-          >
-            <div className="relative mx-auto aspect-square max-w-lg">
-              {/* Decorative gradient backdrop */}
-              <div className="absolute inset-0 rotate-6 rounded-[2rem] bg-gradient-to-br from-indigo-500/30 via-violet-500/20 to-violet-500/30 blur-sm" />
-              <div className="glass-card absolute inset-0 overflow-hidden rounded-[2rem] shadow-glow-lg">
-                <div className="p-8">
-                  <div className="mb-4 flex aspect-video items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-500 to-violet-600">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/25 backdrop-blur-sm">
-                      <Play className="h-8 w-8 fill-white text-white" />
+          {/* Visual: product preview with floating feature chips (desktop) */}
+          <Reveal y={36} delay={0.3} duration={1.1} className="relative hidden lg:block">
+            <div className="relative mx-auto max-w-lg">
+              <div aria-hidden="true" className="absolute inset-4 rotate-3 rounded-[2rem] bg-gradient-to-br from-indigo-500/25 via-violet-500/20 to-fuchsia-500/20 blur-xl" />
+
+              <div className="animate-float-slow glass-card relative overflow-hidden rounded-[1.75rem] p-4 shadow-glow-lg">
+                <div className="relative overflow-hidden rounded-2xl">
+                  <CourseCover
+                    seed={course?.slug ?? "edu"}
+                    thumbnail={course?.thumbnail}
+                    alt={courseTitle ?? ""}
+                    sizes="512px"
+                    priority
+                    className="aspect-[16/10]"
+                  />
+                  <div className="absolute inset-0 flex items-center justify-center bg-black/10">
+                    <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-primary shadow-floating backdrop-blur">
+                      <Play className="h-7 w-7 translate-x-px fill-current rtl:-translate-x-px" aria-hidden="true" />
+                    </span>
+                  </div>
+                </div>
+                <div className="space-y-3 px-1 pb-1 pt-4">
+                  {courseTitle ? (
+                    <p className="line-clamp-1 text-base font-semibold">{courseTitle}</p>
+                  ) : (
+                    <div className="h-4 w-2/3 rounded-full bg-muted" />
+                  )}
+                  <div className="h-2 w-full overflow-hidden rounded-full bg-muted">
+                    <div className="h-full w-2/3 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500" />
+                  </div>
+                </div>
+              </div>
+
+              {chips.map(({ icon: Icon, label }, i) => {
+                const spots = [
+                  "-start-10 top-[14%]",
+                  "-end-8 top-[46%]",
+                  "end-8 -bottom-9",
+                ]
+                return (
+                  <Parallax key={label} distance={i === 1 ? 90 : 50} className={`absolute ${spots[i]}`}>
+                    <div className={i % 2 ? "animate-float" : "animate-float-slow"}>
+                      <div className="glass-card flex items-center gap-3 rounded-2xl px-4 py-3 shadow-elevated">
+                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-sm">
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </span>
+                        <span className="pe-1 text-sm font-semibold">{label}</span>
+                      </div>
                     </div>
-                  </div>
-                  <div className="space-y-2.5">
-                    <div className="h-4 w-3/4 rounded-full bg-muted" />
-                    <div className="h-4 w-1/2 rounded-full bg-muted" />
-                  </div>
-                </div>
-              </div>
-
-              {/* Floating cards */}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.4 }}
-                className="glass-card absolute -start-8 top-1/4 rounded-xl p-4 shadow-elevated"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-                    <span className="text-2xl">🎓</span>
-                  </div>
-                  <div>
-                    <p className="font-semibold">10K+</p>
-                    <p className="text-sm text-muted-foreground">
-                      {t("hero.stats.courses")}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.5, delay: 0.6 }}
-                className="glass-card absolute -end-8 bottom-1/4 rounded-xl p-4 shadow-elevated"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-                    <span className="text-2xl">👨‍🎓</span>
-                  </div>
-                  <div>
-                    <p className="font-semibold">50K+</p>
-                    <p className="text-sm text-muted-foreground">
-                      {t("hero.stats.students")}
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
+                  </Parallax>
+                )
+              })}
             </div>
-          </motion.div>
+          </Reveal>
         </div>
       </div>
     </section>

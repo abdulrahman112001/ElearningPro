@@ -1,25 +1,21 @@
-"use client";
+"use client"
 
-import Link from "next/link";
-import { useLocale, useTranslations } from "next-intl";
-import { motion } from "framer-motion";
-import { Star, BookOpen, Users } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { SectionHeader } from "@/components/home/section-header";
-import { getInitials } from "@/lib/utils";
+import Link from "next/link"
+import { useLocale, useTranslations } from "next-intl"
+import { BookOpen, Star, Users } from "lucide-react"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { SectionHeader } from "@/components/home/section-header"
+import { Reveal } from "@/components/motion/reveal"
+import { SpotlightCard } from "@/components/motion/spotlight-card"
+import { getInitials } from "@/lib/utils"
+import type { HomeInstructor } from "@/lib/home-data"
 
-// Mock data (display text lives in messages under home.topInstructors.items.<key>)
-const topInstructors = [
-  { id: "1", key: "item1", image: "", totalCourses: 15, totalStudents: 25000, rating: 4.9 },
-  { id: "2", key: "item2", image: "", totalCourses: 8, totalStudents: 15000, rating: 4.8 },
-  { id: "3", key: "item3", image: "", totalCourses: 12, totalStudents: 18000, rating: 4.7 },
-  { id: "4", key: "item4", image: "", totalCourses: 6, totalStudents: 12000, rating: 4.9 },
-];
+export function TopInstructors({ instructors }: { instructors: HomeInstructor[] }) {
+  const t = useTranslations()
+  const locale = useLocale()
+  const numbers = new Intl.NumberFormat(locale === "en" ? "en-US" : "ar-EG")
 
-export function TopInstructors() {
-  const t = useTranslations();
-  const locale = useLocale();
+  if (instructors.length === 0) return null
 
   return (
     <section className="py-16 md:py-24">
@@ -30,63 +26,50 @@ export function TopInstructors() {
           action={{ href: "/instructors", label: t("common.seeAll") }}
         />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {topInstructors.map((item, index) => {
-            const instructor = {
-              ...item,
-              name: t(`home.topInstructors.items.${item.key}.name`),
-              headline: t(`home.topInstructors.items.${item.key}.headline`),
-            };
-            return (
-            <motion.div
-              key={instructor.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3, delay: index * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <Link href={`/instructors/${instructor.id}`}>
-                <Card className="text-center card-hover group rounded-lg hover:border-primary/30">
-                  <CardContent className="p-6">
-                    <div className="relative mx-auto mb-4 h-24 w-24">
-                      <div className="absolute inset-0 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 opacity-0 blur-md transition-opacity group-hover:opacity-40" />
-                      <Avatar className="relative h-24 w-24 ring-4 ring-primary/10">
-                        <AvatarImage src={instructor.image} />
-                        <AvatarFallback className="text-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white">
-                          {getInitials(instructor.name)}
-                        </AvatarFallback>
-                      </Avatar>
+        <Reveal stagger={0.08} y={26} className="flex flex-wrap justify-center gap-6">
+          {instructors.map((instructor) => (
+            <div key={instructor.id} data-reveal-item className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc(25%-1.125rem)]">
+              <Link
+                href={`/instructors/${instructor.id}`}
+                className="group block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                <SpotlightCard
+                  tilt={4}
+                  className="h-full rounded-2xl border bg-card p-6 text-center shadow-soft transition-[box-shadow,border-color] duration-300 hover:border-primary/40 hover:shadow-elevated"
+                >
+                  <div className="relative mx-auto mb-4 h-24 w-24">
+                    <div className="absolute inset-0 rounded-full bg-gradient-to-br from-indigo-500 to-violet-600 opacity-0 blur-lg transition-opacity duration-500 group-hover:opacity-50" />
+                    <Avatar className="relative h-24 w-24 ring-4 ring-primary/10 transition-transform duration-500 group-hover:scale-105">
+                      <AvatarImage src={instructor.image || ""} alt="" />
+                      <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-violet-600 text-2xl text-white">
+                        {getInitials(instructor.name || "")}
+                      </AvatarFallback>
+                    </Avatar>
+                  </div>
+                  <h3 className="mb-1 text-lg font-semibold transition-colors group-hover:text-primary">{instructor.name}</h3>
+                  <p className="mb-4 line-clamp-1 min-h-5 text-sm text-muted-foreground">{instructor.headline}</p>
+                  {instructor.rating > 0 && (
+                    <div className="mb-4 flex items-center justify-center gap-1">
+                      <Star className="star-filled h-4 w-4 fill-current" aria-hidden="true" />
+                      <span className="font-semibold">{instructor.rating.toFixed(1)}</span>
                     </div>
-                    <h3 className="font-semibold text-lg mb-1 group-hover:text-primary transition-colors">
-                      {instructor.name}
-                    </h3>
-                    <p className="text-sm text-muted-foreground mb-4">
-                      {instructor.headline}
-                    </p>
-                    <div className="flex items-center justify-center gap-1 mb-4">
-                      <Star className="h-4 w-4 star-filled fill-current" />
-                      <span className="font-semibold">{instructor.rating}</span>
-                    </div>
-                    <div className="flex justify-center gap-6 text-sm">
-                      <div className="flex items-center gap-1 text-muted-foreground">
-                        <BookOpen className="h-4 w-4" />
-                        {instructor.totalCourses}
-                      </div>
-                      <div className="flex items-center gap-1 text-muted-foreground">
-                        <Users className="h-4 w-4" />
-                        {instructor.totalStudents.toLocaleString(
-                          locale === "ar" ? "ar-EG" : "en-US"
-                        )}
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+                  )}
+                  <div className="flex justify-center gap-6 text-sm text-muted-foreground">
+                    <span className="flex items-center gap-1" title={t("home.topInstructors.courses", { count: instructor.courseCount })}>
+                      <BookOpen className="h-4 w-4" aria-hidden="true" />
+                      {numbers.format(instructor.courseCount)}
+                    </span>
+                    <span className="flex items-center gap-1" title={t("home.topInstructors.students", { count: instructor.studentCount })}>
+                      <Users className="h-4 w-4" aria-hidden="true" />
+                      {numbers.format(instructor.studentCount)}
+                    </span>
+                  </div>
+                </SpotlightCard>
               </Link>
-            </motion.div>
-            );
-          })}
-        </div>
+            </div>
+          ))}
+        </Reveal>
       </div>
     </section>
-  );
+  )
 }

@@ -9,6 +9,8 @@ import { AuthProvider } from "@/components/providers/auth-provider"
 import { SocketProvider } from "@/providers/socket-provider"
 import NextTopLoader from "nextjs-toploader"
 import { RegisterSW } from "@/components/pwa/register-sw"
+import { MotionProvider } from "@/components/motion/motion-provider"
+import { TooltipProvider } from "@/components/ui/tooltip"
 import "./globals.css"
 
 const inter = Inter({
@@ -94,6 +96,11 @@ export const viewport: Viewport = {
   ],
 }
 
+// Runs before first paint. Marks pages that will play entrance animations so
+// the CSS can pre-hide them (no flash), unless the user prefers reduced motion.
+// If the animation engine has not loaded within 4s, everything is shown.
+const MOTION_BOOT = `(function(){try{var d=document.documentElement;if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("motion-ok");setTimeout(function(){if(!d.classList.contains("motion-ready"))d.classList.add("motion-failsafe")},4000)}}catch(e){}})()`
+
 export default async function RootLayout({
   children,
 }: {
@@ -106,6 +113,9 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} dir={isRTL ? "rtl" : "ltr"} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
+      </head>
       <body
         className={`${inter.variable} ${plexArabic.variable} ${
           isRTL ? "font-arabic" : "font-sans"
@@ -131,7 +141,11 @@ export default async function RootLayout({
                 disableTransitionOnChange
               >
                 <SocketProvider>
-                  {children}
+                  <MotionProvider>
+                    <TooltipProvider delayDuration={250} skipDelayDuration={100}>
+                      {children}
+                    </TooltipProvider>
+                  </MotionProvider>
                   <Toaster
                     position={isRTL ? "top-left" : "top-right"}
                     toastOptions={{

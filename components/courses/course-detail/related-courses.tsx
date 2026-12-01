@@ -1,12 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import Image from "next/image"
-import { useTranslations } from "next-intl"
-import { motion } from "framer-motion"
-import { Star, Users, PlayCircle } from "lucide-react"
+import { useLocale, useTranslations } from "next-intl"
+import { Star } from "lucide-react"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Reveal } from "@/components/motion/reveal"
+import { SpotlightCard } from "@/components/motion/spotlight-card"
+import { CourseCover } from "@/components/courses/course-cover"
+import { formatPrice } from "@/lib/utils"
 
 interface Course {
   id: string
@@ -34,85 +36,57 @@ interface RelatedCoursesProps {
 
 export function RelatedCourses({ courses }: RelatedCoursesProps) {
   const t = useTranslations("courses")
+  const locale = useLocale()
 
   return (
     <section className="mt-16">
-      <h2 className="text-2xl font-bold mb-6">{t("relatedCourses")}</h2>
+      <h2 className="mb-6 text-2xl font-bold">{t("relatedCourses")}</h2>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {courses.map((course, index) => (
-          <motion.div
-            key={course.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.1 }}
-          >
-            <Link href={`/courses/${course.slug}`}>
-              <Card className="h-full overflow-hidden group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-                {/* Thumbnail */}
-                <div className="relative aspect-video overflow-hidden">
-                  {course.thumbnail ? (
-                    <Image
-                      src={course.thumbnail}
-                      alt={course.titleEn}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-primary/20 to-primary/5 flex items-center justify-center">
-                      <PlayCircle className="h-10 w-10 text-primary/50" />
-                    </div>
-                  )}
-                </div>
+      <Reveal stagger={0.08} y={24} start="top 95%" className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {courses.map((course) => {
+          const title = (locale === "en" ? course.titleEn || course.titleAr : course.titleAr || course.titleEn) ?? ""
+          return (
+            <div key={course.id} data-reveal-item>
+              <Link
+                href={`/courses/${course.slug}`}
+                className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              >
+                <SpotlightCard tilt={3} className="h-full rounded-xl">
+                  <Card className="h-full overflow-hidden transition-[box-shadow,border-color] duration-300 group-hover:border-primary/40 group-hover:shadow-elevated">
+                    <CourseCover seed={course.slug} thumbnail={course.thumbnail} alt={title} sizes="(min-width: 1024px) 25vw, 50vw" />
 
-                <CardContent className="p-4">
-                  <h3 className="font-semibold line-clamp-2 group-hover:text-primary transition-colors">
-                    {course.titleAr || course.titleEn}
-                  </h3>
+                    <CardContent className="p-4">
+                      <h3 className="line-clamp-2 font-semibold transition-colors group-hover:text-primary">{title}</h3>
 
-                  <div className="flex items-center gap-2 mt-2">
-                    <div className="flex items-center gap-1">
-                      <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-                      <span className="text-sm font-medium">
-                        {course.averageRating.toFixed(1)}
+                      <div className="mt-2 flex items-center gap-2">
+                        <span className="flex items-center gap-1">
+                          <Star className="star-filled h-4 w-4 fill-current" aria-hidden="true" />
+                          <span className="text-sm font-medium">{course.averageRating.toFixed(1)}</span>
+                        </span>
+                        <span className="text-sm text-muted-foreground">({course._count.reviews})</span>
+                      </div>
+                    </CardContent>
+
+                    <CardFooter className="flex items-center justify-between p-4 pt-0">
+                      <div className="flex items-center gap-2">
+                        <Avatar className="h-6 w-6">
+                          <AvatarImage src={course.instructor.image || ""} alt="" />
+                          <AvatarFallback className="text-xs">{course.instructor.name?.charAt(0) || "?"}</AvatarFallback>
+                        </Avatar>
+                        <span className="max-w-[80px] truncate text-xs text-muted-foreground">{course.instructor.name}</span>
+                      </div>
+
+                      <span className={course.price === 0 ? "font-bold text-success" : "font-bold"}>
+                        {course.price === 0 ? t("free") : formatPrice(course.discountPrice || course.price, "EGP", locale)}
                       </span>
-                    </div>
-                    <span className="text-muted-foreground text-sm">
-                      ({course._count.reviews})
-                    </span>
-                  </div>
-                </CardContent>
-
-                <CardFooter className="p-4 pt-0 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Avatar className="h-6 w-6">
-                      <AvatarImage src={course.instructor.image || ""} />
-                      <AvatarFallback className="text-xs">
-                        {course.instructor.name?.charAt(0) || "?"}
-                      </AvatarFallback>
-                    </Avatar>
-                    <span className="text-xs text-muted-foreground truncate max-w-[80px]">
-                      {course.instructor.name}
-                    </span>
-                  </div>
-
-                  <div>
-                    {course.price === 0 ? (
-                      <span className="font-bold text-green-600">
-                        {t("free")}
-                      </span>
-                    ) : (
-                      <span className="font-bold">
-                        {(course.discountPrice || course.price).toFixed(0)} ج.م
-                      </span>
-                    )}
-                  </div>
-                </CardFooter>
-              </Card>
-            </Link>
-          </motion.div>
-        ))}
-      </div>
+                    </CardFooter>
+                  </Card>
+                </SpotlightCard>
+              </Link>
+            </div>
+          )
+        })}
+      </Reveal>
     </section>
   )
 }

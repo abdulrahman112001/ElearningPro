@@ -68,6 +68,7 @@ export function DashboardShell({
   const t = useTranslations("nav.dashboard")
   const { data: session } = useSession()
   const activeHref = useActiveHref(sections)
+  const pathname = usePathname()
 
   const mobileLinks = sections.flatMap((section) =>
     section.items.map((item) => ({
@@ -168,7 +169,7 @@ export function DashboardShell({
         {/* Page content */}
         <div className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
           {/* Pages that still wrap themselves in .container don't get double gutters */}
-          <div className="mx-auto w-full max-w-7xl [&>.container]:max-w-none [&>.container]:px-0 [&>.container]:py-0">
+          <div key={pathname} className="page-enter mx-auto w-full max-w-7xl [&>.container]:max-w-none [&>.container]:px-0 [&>.container]:py-0">
             {children}
           </div>
         </div>

@@ -144,7 +144,7 @@ export function CoursesSidebar({ categories }: CoursesSidebarProps) {
               <div className="flex items-center gap-2">
                 <RadioGroupItem value="ALL_LEVELS" id="level-all-levels" />
                 <Label htmlFor="level-all-levels" className="text-sm cursor-pointer">
-                  {t("allLevels")}
+                  {t("allLevelsOption")}
                 </Label>
               </div>
             </RadioGroup>

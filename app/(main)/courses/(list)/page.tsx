@@ -7,6 +7,7 @@ import { CoursesGrid } from "@/components/courses/courses-grid"
 import { CoursesFilter } from "@/components/courses/courses-filter"
 import { CoursesSidebar } from "@/components/courses/courses-sidebar"
 import { LoadingSpinner } from "@/components/ui/loading-spinner"
+import { PageHero } from "@/components/shared/page-hero"
 
 interface CoursesPageProps {
   searchParams: {
@@ -178,17 +179,7 @@ export default async function CoursesPage({ searchParams }: CoursesPageProps) {
   return (
     <div className="min-h-screen bg-muted/30">
       {/* Header */}
-      <div className="bg-mesh-brand relative overflow-hidden py-12 md:py-16">
-        <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-background/30 via-background/90 to-muted/30" />
-        <div className="container mx-auto px-4">
-          <h1 className="mb-4 text-3xl font-extrabold tracking-tight md:text-4xl">
-            <span className="gradient-text">{t("browseCourses")}</span>
-          </h1>
-          <p className="max-w-2xl text-muted-foreground">
-            {t("browseDescription")}
-          </p>
-        </div>
-      </div>
+      <PageHero title={t("browseCourses")} description={t("browseDescription")} />
 
       {/* Filters Bar */}
       <CoursesFilter

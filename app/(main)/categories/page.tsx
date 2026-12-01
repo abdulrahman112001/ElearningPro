@@ -6,6 +6,10 @@ import { db } from "@/lib/db"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { BookOpen, Layers } from "lucide-react"
+import { PageHero } from "@/components/shared/page-hero"
+import { Reveal } from "@/components/motion/reveal"
+import { SpotlightCard } from "@/components/motion/spotlight-card"
+import { EmptyState } from "@/components/shared/empty-state"
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("categories")
@@ -61,21 +65,17 @@ export default async function CategoriesPage() {
   })
 
   return (
-    <div className="min-h-screen py-12">
-      <div className="container mx-auto px-4">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold mb-4">{t("title")}</h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            {t("description")}
-          </p>
-        </div>
-
+    <div className="min-h-screen">
+      <PageHero align="center" title={t("title")} description={t("description")} />
+      <div className="container mx-auto px-4 pb-12 pt-4">
         {/* Categories Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <Reveal stagger={0.07} y={26} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {categoriesWithTotals.map((category) => (
-            <Link key={category.id} href={`/courses?category=${category.slug}`}>
-              <Card className="h-full hover:shadow-lg transition-all duration-300 hover:-translate-y-1 group overflow-hidden">
+            <div key={category.id} data-reveal-item className="h-full">
+            {/* The catalogue filters by category id */}
+            <Link href={`/courses?category=${category.id}`} className="group block h-full rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+              <SpotlightCard className="h-full rounded-xl">
+              <Card className="h-full overflow-hidden transition-[box-shadow,border-color,transform] duration-300 group-hover:-translate-y-1 group-hover:border-primary/40 group-hover:shadow-elevated">
                 {/* Category Image */}
                 <div className="relative h-40 bg-gradient-to-br from-primary/20 to-primary/5">
                   {category.image ? (
@@ -130,19 +130,15 @@ export default async function CategoriesPage() {
                   )}
                 </CardContent>
               </Card>
+              </SpotlightCard>
             </Link>
+            </div>
           ))}
-        </div>
+        </Reveal>
 
         {/* Empty State */}
         {categoriesWithTotals.length === 0 && (
-          <div className="text-center py-16">
-            <BookOpen className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
-            <h3 className="text-xl font-semibold mb-2">{t("noCategories")}</h3>
-            <p className="text-muted-foreground">
-              {t("noCategoriesDescription")}
-            </p>
-          </div>
+          <EmptyState icon={BookOpen} title={t("noCategories")} description={t("noCategoriesDescription")} />
         )}
       </div>
     </div>

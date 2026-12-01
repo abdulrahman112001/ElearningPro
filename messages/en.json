@@ -113,7 +113,8 @@
     "enrollSuccess": "Enrolled successfully",
     "enrollError": "Something went wrong while enrolling",
     "wishlistError": "Could not update your wishlist",
-    "removeFromWishlist": "Remove from wishlist"
+    "removeFromWishlist": "Remove from wishlist",
+    "allLevelsOption": "Suitable for all levels"
   },
   "navigation": {
     "home": "Home",
@@ -152,7 +153,7 @@
     "loginSuccess": "Signed in successfully",
     "genericError": "Something went wrong, please try again",
     "brandTitle": "Start your learning journey today",
-    "brandSubtitle": "Join thousands of students learning new skills from the best instructors in the Arab world",
+    "brandSubtitle": "Join the platform and learn new skills from the best instructors, tracking your progress in one place",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
     "registerSubtitle": "Create a new account to start learning",
@@ -169,7 +170,7 @@
   "hero": {
     "badge": "The Leading Arabic Platform for Online Learning",
     "title": "Learn New Skills from the Best Instructors",
-    "subtitle": "Discover thousands of courses in programming, design, marketing and more",
+    "subtitle": "Discover courses in programming, design, marketing and more, with full progress tracking",
     "searchPlaceholder": "Search for any course...",
     "startLearning": "Start Learning",
     "exploreCoures": "Explore Courses",
@@ -1183,56 +1184,27 @@
     "passwordsDontMatch": "Passwords don't match",
     "emailAlreadyExists": "Email already exists",
     "networkError": "Network error",
-    "tryAgain": "Please try again"
+    "tryAgain": "Please try again",
+    "pageNotFoundDescription": "The page you are looking for does not exist or has been moved.",
+    "goBack": "Go back",
+    "somethingWentWrongDescription": "An unexpected error occurred. Try reloading the page, and contact support if it keeps happening."
   },
   "home": {
     "topInstructors": {
       "subtitle": "Learn from the best experts in their fields",
-      "items": {
-        "item1": {
-          "name": "Ahmed Mohamed",
-          "headline": "Professional Web Developer"
-        },
-        "item2": {
-          "name": "Sara Ahmed",
-          "headline": "React & Next.js Expert"
-        },
-        "item3": {
-          "name": "Mohamed Ali",
-          "headline": "UI/UX Designer"
-        },
-        "item4": {
-          "name": "Khaled Ibrahim",
-          "headline": "AI Expert"
-        }
-      }
+      "courses": "{count} courses",
+      "students": "{count} students"
     },
     "cta": {
       "badge": "Start Your Learning Journey Today",
-      "title": "Join thousands of students learning new skills every day",
-      "subtitle": "Sign up now and get unlimited access to thousands of courses across every field"
+      "title": "Start your learning journey today",
+      "subtitle": "Sign up free and follow your courses, grades and progress in one place"
     },
     "testimonials": {
       "badge": "Real Success Stories",
       "title": "What Our Students Say",
       "subtitle": "Real reviews from students who achieved their goals through our platform",
-      "items": {
-        "item1": {
-          "name": "Mohamed Ahmed",
-          "role": "Web Developer",
-          "content": "An amazing platform! I learned so much here and landed my dream job thanks to the courses available."
-        },
-        "item2": {
-          "name": "Fatma Ali",
-          "role": "Graphic Designer",
-          "content": "The courses are excellently organized and the instructors are professionals. I highly recommend it to anyone who wants to develop their skills."
-        },
-        "item3": {
-          "name": "Ahmed Khaled",
-          "role": "University Student",
-          "content": "The best learning platform I've ever used! High-quality content and very reasonable prices."
-        }
-      }
+      "reviewOn": "on {course}"
     },
     "categoriesSection": {
       "items": {
@@ -1245,11 +1217,67 @@
         "photography": "Photography",
         "music": "Music"
       }
+    },
+    "heroChips": {
+      "video": "Protected video",
+      "parents": "Parent tracking",
+      "exams": "Smart exams"
+    },
+    "featured": {
+      "eyebrow": "Start here",
+      "title": "Featured courses",
+      "subtitle": "Picks from our newest and most popular courses",
+      "emptyTitle": "Courses are coming soon",
+      "emptyDescription": "We are preparing the best learning content for you. Check back soon."
+    },
+    "categories": {
+      "subtitle": "Pick the field you want to go deep into",
+      "count": "{count, plural, =0 {No courses yet} one {# course} other {# courses}}"
+    },
+    "how": {
+      "eyebrow": "How to start",
+      "title": "Three steps to your first lesson",
+      "subtitle": "No complexity: sign up, choose, and start learning.",
+      "step1Title": "Create your account",
+      "step1Desc": "Sign up in under a minute as a student, parent or teacher.",
+      "step2Title": "Pick your course",
+      "step2Desc": "Browse by subject and grade, and pay with your wallet, a top-up code or a local transfer.",
+      "step3Title": "Learn and track progress",
+      "step3Desc": "Watch lessons, take exams and earn your certificate, while parents follow along."
+    },
+    "features": {
+      "eyebrow": "Everything education needs",
+      "title": "One platform for it all",
+      "subtitle": "From lesson to exam to parent follow-up, without switching between tools.",
+      "video": {
+        "title": "Video protection",
+        "desc": "Animated watermark plus device and view limits to protect the teacher's content."
+      },
+      "live": {
+        "title": "Live classes",
+        "desc": "Interactive live streaming with attendance tied to your groups."
+      },
+      "exams": {
+        "title": "Advanced exams",
+        "desc": "Random and essay questions, schedules and attempt limits, grading and a question bank."
+      },
+      "parents": {
+        "title": "Parent follow-up",
+        "desc": "Attendance, grades and fees for every child in one dashboard."
+      },
+      "payments": {
+        "title": "Flexible local payments",
+        "desc": "Wallet, top-up codes, Vodafone Cash and InstaPay alongside cards."
+      },
+      "attendance": {
+        "title": "Attendance and fees",
+        "desc": "QR attendance and monthly fee management for centers and schools."
+      }
     }
   },
   "footer": {
     "about": "About",
-    "aboutText": "A comprehensive learning platform offering thousands of courses in various fields",
+    "aboutText": "A complete learning platform for courses, live classes, exams and parent follow-up",
     "quickLinks": "Quick Links",
     "support": "Support",
     "helpCenter": "Help Center",
@@ -1832,7 +1860,8 @@
     "userMenu": "User menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "rateStars": "{count, plural, one {Rate # star} other {Rate # stars}}"
+    "rateStars": "{count, plural, one {Rate # star} other {Rate # stars}}",
+    "skipToContent": "Skip to main content"
   },
   "adminCourse": {
     "back": "Back to courses",
