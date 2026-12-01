@@ -57,7 +57,7 @@ export function Footer() {
           <div className="col-span-2 md:col-span-3 lg:col-span-5">
             <Link
               href="/"
-              className="inline-flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              className="inline-flex min-h-11 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
             >
               <BrandLogo />
             </Link>

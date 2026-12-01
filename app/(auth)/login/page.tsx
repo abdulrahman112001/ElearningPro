@@ -181,7 +181,7 @@ export default function LoginPage() {
               <Label htmlFor="password">{t("password")}</Label>
               <Link
                 href="/forgot-password"
-                className="text-sm text-primary hover:underline"
+                className="inline-flex min-h-11 items-center text-sm text-primary hover:underline"
               >
                 {t("forgotPassword")}
               </Link>

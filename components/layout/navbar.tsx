@@ -51,9 +51,9 @@ export function BrandLogo({ className }: { className?: string }) {
 // Every control in the bar is a 36px pill so links, search, toggles and the
 // avatar share one height and one corner radius.
 const iconButton =
-  "h-9 w-9 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
+  "h-11 w-11 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground md:h-9 md:w-9"
 const toggleButton =
-  "h-8 w-8 rounded-full text-muted-foreground hover:bg-background hover:text-foreground hover:shadow-sm"
+  "h-11 w-11 rounded-full text-muted-foreground hover:bg-background hover:text-foreground hover:shadow-sm md:h-8 md:w-8"
 
 /**
  * Desktop links with a pill that glides to whichever link is hovered or
@@ -189,7 +189,7 @@ export function Navbar() {
         >
           <Link
             href="/"
-            className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+            className="inline-flex min-h-11 min-w-11 items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
           >
             <BrandLogo className="[&>span:last-child]:hidden sm:[&>span:last-child]:inline" />
           </Link>
@@ -231,7 +231,7 @@ export function Navbar() {
           </Button>
 
           {/* Theme + language: one segmented pill */}
-          <div className="flex h-9 items-center gap-0.5 rounded-full border border-border/60 bg-muted/50 p-0.5">
+          <div className="flex h-11 items-center gap-0.5 rounded-full border border-border/60 bg-muted/50 md:h-9 md:p-0.5">
             <Tip label={t("a11y.toggleTheme")}>
             <Button
               variant="ghost"

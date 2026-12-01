@@ -639,6 +639,9 @@ html.lenis body {
 
 /* Keyboard users: jump past the navbar */
 .skip-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
   position: fixed;
   top: 0.75rem;
   inset-inline-start: 0.75rem;

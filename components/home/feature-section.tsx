@@ -26,7 +26,7 @@ export function FeatureSection({ id, eyebrow, title, description, bullets, visua
   return (
     <section id={id} className={cn("scroll-mt-20 py-14 md:py-20", tinted && "border-y bg-secondary/50")}>
       <div className="container">
-        <div className={cn("grid items-center gap-8 lg:grid-cols-2 lg:gap-14", flip && "lg:[&>*:first-child]:order-2")}>
+        <div className={cn("grid items-center gap-8 lg:grid-cols-[1fr_1.3fr] lg:gap-12", flip && "lg:grid-cols-[1.3fr_1fr] lg:[&>*:first-child]:order-2")}>
           <Reveal y={14} duration={0.6}>
             <p className="eyebrow mb-3">{eyebrow}</p>
             <h2 className="mb-4 text-balance text-2xl font-bold text-primary sm:text-3xl md:text-4xl">{title}</h2>

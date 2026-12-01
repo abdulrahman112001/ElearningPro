@@ -44,3 +44,6 @@ export const FOUNDER: { name: string; role: string; photo: { src: string; alt: s
   role: "", // TODO(owner): e.g. "مؤسس المنصة"
   photo: null, // TODO(owner): { src: "/images/photos/founder.webp", alt: "..." }
 }
+
+/** Public support email. TODO(owner): set NEXT_PUBLIC_CONTACT_EMAIL; hidden on the contact page until then. */
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? ""

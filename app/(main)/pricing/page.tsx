@@ -74,7 +74,7 @@ export default async function PricingPage() {
           <div className="rounded-2xl border bg-muted/40 p-6 text-center">
             <h3 className="font-bold">{t("moreTitle", { count: maxStudents })}</h3>
             <p className="mt-1 text-sm text-muted-foreground">{t("moreDesc")}</p>
-            <Button asChild variant="outline" className="mt-4">
+            <Button asChild variant="outline" size="lg" className="mt-4">
               <a href={whatsappUrl(t("whatsappMessage"))} target="_blank" rel="noopener noreferrer">
                 {t("moreCta")}
               </a>
@@ -89,7 +89,7 @@ export default async function PricingPage() {
           <div className="space-y-3">
             {faqs.map((faq) => (
               <details key={faq.q} className="group rounded-xl border bg-card p-5 shadow-soft open:shadow-elevated">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
                   {faq.q}
                   <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
                 </summary>

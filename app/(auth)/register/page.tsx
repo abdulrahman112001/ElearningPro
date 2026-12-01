@@ -142,7 +142,7 @@ export default function RegisterPage() {
           value={userType}
           onValueChange={(v) => setUserType(v as "student" | "instructor" | "parent")}
         >
-          <TabsList className="grid h-auto w-full grid-cols-3">
+          <TabsList className="grid h-auto w-full grid-cols-3 [&>button]:min-h-11">
             <TabsTrigger value="student" className="whitespace-normal px-1 text-xs sm:text-sm">
               {t("registerAsStudent")}
             </TabsTrigger>
