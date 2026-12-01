@@ -124,7 +124,8 @@
     "pricing": "Pricing",
     "about": "About",
     "contact": "Contact",
-    "blog": "Blog"
+    "blog": "Blog",
+    "features": "Features"
   },
   "auth": {
     "login": "Login",
@@ -165,7 +166,8 @@
     "serverError": "Sign-in failed because of a server problem. Please try again later.",
     "accountBlocked": "This account has been blocked. Please contact support.",
     "tooManyAttempts": "Too many failed attempts. Try again in 15 minutes.",
-    "instructorApplicationNote": "After creating your account you will complete your instructor application (personal details, teaching experience and qualifications). Our team reviews it within 1-3 working days; once approved you can create courses."
+    "instructorApplicationNote": "After creating your account you will complete your instructor application (personal details, teaching experience and qualifications). Our team reviews it within 1-3 working days; once approved you can create courses.",
+    "tryAsTeacher": "Try as a teacher"
   },
   "hero": {
     "badge": "The Leading Arabic Platform for Online Learning",
@@ -1190,22 +1192,6 @@
     "somethingWentWrongDescription": "An unexpected error occurred. Try reloading the page, and contact support if it keeps happening."
   },
   "home": {
-    "topInstructors": {
-      "subtitle": "Learn from the best experts in their fields",
-      "courses": "{count} courses",
-      "students": "{count} students"
-    },
-    "cta": {
-      "badge": "Start Your Learning Journey Today",
-      "title": "Start your learning journey today",
-      "subtitle": "Sign up free and follow your courses, grades and progress in one place"
-    },
-    "testimonials": {
-      "badge": "Real Success Stories",
-      "title": "What Our Students Say",
-      "subtitle": "Real reviews from students who achieved their goals through our platform",
-      "reviewOn": "on {course}"
-    },
     "categoriesSection": {
       "items": {
         "programming": "Programming",
@@ -1216,62 +1202,6 @@
         "marketing": "Marketing",
         "photography": "Photography",
         "music": "Music"
-      }
-    },
-    "heroChips": {
-      "video": "Protected video",
-      "parents": "Parent tracking",
-      "exams": "Smart exams"
-    },
-    "featured": {
-      "eyebrow": "Start here",
-      "title": "Featured courses",
-      "subtitle": "Picks from our newest and most popular courses",
-      "emptyTitle": "Courses are coming soon",
-      "emptyDescription": "We are preparing the best learning content for you. Check back soon."
-    },
-    "categories": {
-      "subtitle": "Pick the field you want to go deep into",
-      "count": "{count, plural, =0 {No courses yet} one {# course} other {# courses}}"
-    },
-    "how": {
-      "eyebrow": "How to start",
-      "title": "Three steps to your first lesson",
-      "subtitle": "No complexity: sign up, choose, and start learning.",
-      "step1Title": "Create your account",
-      "step1Desc": "Sign up in under a minute as a student, parent or teacher.",
-      "step2Title": "Pick your course",
-      "step2Desc": "Browse by subject and grade, and pay with your wallet, a top-up code or a local transfer.",
-      "step3Title": "Learn and track progress",
-      "step3Desc": "Watch lessons, take exams and earn your certificate, while parents follow along."
-    },
-    "features": {
-      "eyebrow": "Everything education needs",
-      "title": "One platform for it all",
-      "subtitle": "From lesson to exam to parent follow-up, without switching between tools.",
-      "video": {
-        "title": "Video protection",
-        "desc": "Animated watermark plus device and view limits to protect the teacher's content."
-      },
-      "live": {
-        "title": "Live classes",
-        "desc": "Interactive live streaming with attendance tied to your groups."
-      },
-      "exams": {
-        "title": "Advanced exams",
-        "desc": "Random and essay questions, schedules and attempt limits, grading and a question bank."
-      },
-      "parents": {
-        "title": "Parent follow-up",
-        "desc": "Attendance, grades and fees for every child in one dashboard."
-      },
-      "payments": {
-        "title": "Flexible local payments",
-        "desc": "Wallet, top-up codes, Vodafone Cash and InstaPay alongside cards."
-      },
-      "attendance": {
-        "title": "Attendance and fees",
-        "desc": "QR attendance and monthly fee management for centers and schools."
       }
     }
   },
@@ -5207,5 +5137,117 @@
     "save": "Save",
     "settingsSaved": "Receiving accounts saved.",
     "settingsError": "Could not save."
+  },
+  "landing": {
+    "hero": {
+      "badge": "Management platform for tutoring centers and teachers",
+      "titleMain": "Run your center or your lessons from one place:",
+      "titleSub": "attendance, fees, exams, and parent reports on WhatsApp",
+      "ctaTeacher": "Try as a teacher",
+      "ctaWhatsapp": "Chat with us on WhatsApp",
+      "whatsappMessage": "Hello, I would like to know more about the platform for my center or lessons",
+      "trialNote": "{days}-day free trial",
+      "previewTitle": "Today's session",
+      "present": "Present",
+      "absent": "Absent",
+      "paid": "Paid",
+      "late": "Overdue",
+      "chipReport": "Parent report",
+      "chipFees": "Fees",
+      "chipExam": "Auto-grading"
+    },
+    "attendance": {
+      "eyebrow": "Attendance and fees",
+      "title": "QR attendance and monthly fees, no notebooks",
+      "desc": "Mark each session by scanning a QR code or with one tap, see who paid and who is late on each group's monthly fees, and print a receipt for any student.",
+      "b1": "QR or manual attendance for every session",
+      "b2": "Monthly fees per group with receipts",
+      "b3": "Parents are notified about absences and overdue fees"
+    },
+    "exams": {
+      "eyebrow": "Question bank and exams",
+      "title": "Exams that grade themselves",
+      "desc": "Build your question bank once, then create exams with random questions, schedules and attempt limits. Auto-grading shows scores instantly, and essay questions are graded from the grading inbox.",
+      "b1": "A question bank you reuse in every exam",
+      "b2": "Random questions, schedules and attempt limits",
+      "b3": "Instant auto-grading and an inbox for essays",
+      "question": "What is 3 × 4 ?",
+      "auto": "Graded automatically"
+    },
+    "parents": {
+      "eyebrow": "For parents",
+      "title": "A weekly WhatsApp report for every parent",
+      "desc": "Every week parents get a WhatsApp summary of their child's attendance, grades and homework, without you writing a single message.",
+      "b1": "The week's attendance and absences",
+      "b2": "Grades and homework",
+      "b3": "Alerts about absences or overdue fees",
+      "videoCaption": "See the report in 30 seconds",
+      "videoSoon": "Video coming soon",
+      "sample": "Illustrative sample",
+      "chatTitle": "Weekly report",
+      "chatLine1": "Attendance: attended most sessions this week",
+      "chatLine2": "Homework: the latest assignment was submitted",
+      "chatLine3": "Grades: the latest exam is attached with details"
+    },
+    "gamification": {
+      "eyebrow": "Student motivation",
+      "title": "Students who study to win",
+      "desc": "Points, levels, streaks and a group leaderboard bring students back to their lessons every day.",
+      "b1": "Daily streaks and achievement badges",
+      "b2": "Levels and points for lessons and exams",
+      "b3": "A leaderboard for every group",
+      "streak": "Day streak",
+      "level": "Level",
+      "leaderboard": "Leaderboard"
+    },
+    "ai": {
+      "eyebrow": "Artificial intelligence",
+      "title": "A full exam of generated questions in a minute",
+      "desc": "Enter the lesson or topic, pick the number of questions and the difficulty, and get a ready exam you review and edit before publishing. Smart analytics show each student's weak points.",
+      "b1": "Question generation from the lesson, reviewed by you before publishing",
+      "b2": "Student level and weak-point analysis",
+      "b3": "A smart assistant that answers students inside the lesson",
+      "prompt": "Unit 3, 20 questions, medium level",
+      "generating": "Generating questions"
+    },
+    "students": {
+      "eyebrow": "For students",
+      "title": "Your students join from your own link",
+      "desc": "Every teacher gets their own page and link. Share it with students and parents so they sign up and join your groups directly, instead of getting lost on a generic course site."
+    },
+    "cta": {
+      "title": "Ready to run your center from one place?",
+      "subtitle": "Start a free {days}-day trial and see the difference in the first week",
+      "pricing": "See pricing"
+    }
+  },
+  "teacherPricing": {
+    "title": "Simple pricing for teachers and centers",
+    "description": "One monthly subscription based on your student count, with no per-course pricing.",
+    "planName": "Teacher subscription",
+    "upTo": "Up to {count} students",
+    "perMonth": "EGP / month",
+    "trial": "{days}-day free trial",
+    "startTrial": "Start the free trial",
+    "featuresTitle": "Every feature is included",
+    "f1": "QR attendance and monthly fees with receipts",
+    "f2": "Question bank and exams with auto-grading",
+    "f3": "Weekly WhatsApp reports for parents",
+    "f4": "Points, levels and a student leaderboard",
+    "f5": "AI question generation and student analytics",
+    "f6": "Live sessions and video protection",
+    "moreTitle": "More than {count} students?",
+    "moreDesc": "Message us on WhatsApp and we will set up a plan that fits your student count.",
+    "moreCta": "Chat with us on WhatsApp",
+    "whatsappMessage": "Hello, I have more than 100 students and would like to know the right plan",
+    "faqTitle": "Frequently asked questions",
+    "q1": "How does the trial work?",
+    "a1": "Sign up as a teacher and try every feature free for {days} days, then choose whether to continue with the monthly subscription.",
+    "q2": "Is there a price per course?",
+    "a2": "No. There is one monthly subscription based on your student count, and no price per course.",
+    "q3": "How do students join?",
+    "a3": "From your own teacher link: they sign up and join your groups directly.",
+    "q4": "What if my student count grows?",
+    "a4": "Message us on WhatsApp and we will pick the best plan for you."
   }
 }

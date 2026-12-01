@@ -9,8 +9,6 @@ import {
   Youtube,
   Linkedin,
 } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { BrandLogo } from "@/components/layout/navbar"
 import { SOCIAL_LINKS } from "@/lib/site-config"
 
@@ -55,7 +53,7 @@ export function Footer() {
       />
       <div className="container py-12 md:py-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-12">
-          {/* Brand + newsletter */}
+          {/* Brand */}
           <div className="col-span-2 md:col-span-3 lg:col-span-5">
             <Link
               href="/"
@@ -67,23 +65,6 @@ export function Footer() {
               {t("footer.aboutText")}
             </p>
 
-            <div className="mt-6 max-w-md rounded-lg border bg-background/60 p-4 shadow-soft">
-              <h4 className="text-sm font-semibold">{t("footer.newsletter")}</h4>
-              <p className="mt-1 text-sm text-muted-foreground">
-                {t("footer.newsletterText")}
-              </p>
-              <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-                <div className="flex-1">
-                  <Input
-                    type="email"
-                    placeholder={t("footer.emailPlaceholder")}
-                    className="h-9"
-                    aria-label={t("footer.emailPlaceholder")}
-                  />
-                </div>
-                <Button className="shrink-0">{t("footer.subscribe")}</Button>
-              </div>
-            </div>
           </div>
 
           {/* Link columns */}

@@ -1,28 +1,81 @@
+import { getTranslations } from "next-intl/server"
 import { HeroSection } from "@/components/home/hero-section"
-import { StatsSection } from "@/components/home/stats-section"
-import { FeaturedCourses } from "@/components/home/featured-courses"
-import { CategoriesSection } from "@/components/home/categories-section"
-import { HowItWorks } from "@/components/home/how-it-works"
-import { FeaturesSection } from "@/components/home/features-section"
-import { TopInstructors } from "@/components/home/top-instructors"
-import { TestimonialsSection } from "@/components/home/testimonials-section"
+import { FeatureSection } from "@/components/home/feature-section"
+import {
+  AiVisual,
+  AttendanceVisual,
+  ExamVisual,
+  GamificationVisual,
+  WhatsAppVisual,
+} from "@/components/home/feature-visuals"
+import { ParentReportVideoSlot } from "@/components/home/video-slot"
+import { StudentsLinkSection } from "@/components/home/students-link-section"
 import { CTASection } from "@/components/home/cta-section"
-import { getHomeData } from "@/lib/home-data"
 
+/**
+ * Landing page for teachers and center owners. Section order is deliberate:
+ * attendance & fees, exam bank, weekly parent report, gamification, AI.
+ * Students are not recruited here: they arrive through their teacher's link.
+ */
 export default async function HomePage() {
-  // Public, read-only data (cached for 5 minutes, see lib/home-data.ts)
-  const data = await getHomeData()
+  const t = await getTranslations("landing")
+  const list = (section: "attendance" | "exams" | "parents" | "gamification" | "ai") => [
+    t(`${section}.b1`),
+    t(`${section}.b2`),
+    t(`${section}.b3`),
+  ]
 
   return (
     <div className="flex flex-col">
-      <HeroSection course={data.courses[0] ?? null} />
-      <StatsSection stats={data.stats} />
-      <FeaturedCourses courses={data.courses} />
-      <CategoriesSection categories={data.categories} />
-      <HowItWorks />
-      <FeaturesSection />
-      <TopInstructors instructors={data.instructors} />
-      <TestimonialsSection reviews={data.reviews} />
+      <HeroSection />
+
+      <FeatureSection
+        id="features"
+        eyebrow={t("attendance.eyebrow")}
+        title={t("attendance.title")}
+        description={t("attendance.desc")}
+        bullets={list("attendance")}
+        visual={<AttendanceVisual />}
+      />
+      <FeatureSection
+        id="exams"
+        tinted
+        flip
+        eyebrow={t("exams.eyebrow")}
+        title={t("exams.title")}
+        description={t("exams.desc")}
+        bullets={list("exams")}
+        visual={<ExamVisual />}
+      />
+      <FeatureSection
+        id="parents"
+        eyebrow={t("parents.eyebrow")}
+        title={t("parents.title")}
+        description={t("parents.desc")}
+        bullets={list("parents")}
+        visual={<WhatsAppVisual />}
+        extra={<ParentReportVideoSlot />}
+      />
+      <FeatureSection
+        id="gamification"
+        tinted
+        flip
+        eyebrow={t("gamification.eyebrow")}
+        title={t("gamification.title")}
+        description={t("gamification.desc")}
+        bullets={list("gamification")}
+        visual={<GamificationVisual />}
+      />
+      <FeatureSection
+        id="ai"
+        eyebrow={t("ai.eyebrow")}
+        title={t("ai.title")}
+        description={t("ai.desc")}
+        bullets={list("ai")}
+        visual={<AiVisual />}
+      />
+
+      <StudentsLinkSection />
       <CTASection />
     </div>
   )

@@ -141,10 +141,9 @@ export function Navbar() {
 
   const navLinks = [
     { href: "/", label: t("navigation.home") },
-    { href: "/courses", label: t("navigation.courses") },
-    { href: "/categories", label: t("navigation.categories") },
-    { href: "/instructors", label: t("navigation.instructors") },
+    { href: "/#features", label: t("navigation.features") },
     { href: "/pricing", label: t("navigation.pricing") },
+    { href: "/contact", label: t("navigation.contact") },
   ]
 
   // Dashboards have a full-height sidebar, so the bar spans the full width
@@ -203,8 +202,8 @@ export function Navbar() {
           className={isDashboard ? "lg:ms-3" : "ms-4"}
         />
 
-        {/* Search */}
-        <div className="ms-auto hidden w-full max-w-xs flex-1 md:flex xl:max-w-sm">
+        {/* Course search: for signed-in learners only (the public site targets teachers) */}
+        <div className={cn("ms-auto hidden w-full max-w-xs flex-1 xl:max-w-sm", session?.user ? "md:flex" : "!hidden")}>
           <form action="/courses" method="get" role="search" className="relative w-full">
             <Search className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
             <Input
@@ -223,7 +222,7 @@ export function Navbar() {
           <Button
             variant="ghost"
             size="icon"
-            className={cn(iconButton, "md:hidden")}
+            className={cn(iconButton, "md:hidden", !session?.user && "hidden")}
             onClick={() => setIsSearchOpen(!isSearchOpen)}
             aria-label={t("common.search")}
             aria-expanded={isSearchOpen}
@@ -339,7 +338,7 @@ export function Navbar() {
                 <Link href="/login">{t("auth.login")}</Link>
               </Button>
               <Button className="h-9 rounded-full px-4 shadow-sm shadow-primary/25" asChild>
-                <Link href="/register">{t("auth.register")}</Link>
+                <Link href="/register?role=instructor">{t("auth.tryAsTeacher")}</Link>
               </Button>
             </div>
           )}
@@ -422,7 +421,7 @@ export function Navbar() {
                   <Link href="/login">{t("auth.login")}</Link>
                 </Button>
                 <Button asChild>
-                  <Link href="/register">{t("auth.register")}</Link>
+                  <Link href="/register?role=instructor">{t("auth.tryAsTeacher")}</Link>
                 </Button>
               </div>
             )}

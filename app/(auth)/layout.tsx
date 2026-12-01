@@ -38,9 +38,9 @@ export default async function AuthLayout({
           </p>
           <ul className="space-y-3 pt-4">
             {[
-              { icon: ShieldCheck, label: t("home.features.video.title") },
-              { icon: ListChecks, label: t("home.features.exams.title") },
-              { icon: Users, label: t("home.features.parents.title") },
+              { icon: ShieldCheck, label: t("landing.attendance.eyebrow") },
+              { icon: ListChecks, label: t("landing.exams.eyebrow") },
+              { icon: Users, label: t("landing.parents.eyebrow") },
             ].map(({ icon: Icon, label }) => (
               <li key={label} className="flex items-center gap-3 text-white/90">
                 <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 backdrop-blur-sm">
