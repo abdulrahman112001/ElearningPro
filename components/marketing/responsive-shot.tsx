@@ -23,7 +23,7 @@ export function ResponsiveShot({ shot, priority }: { shot: Shot; priority?: bool
   return (
     <div
       dir="ltr"
-      className="mx-auto w-full max-w-[17rem] overflow-hidden rounded-[2.25rem] border-[9px] border-[#18201d] bg-[#18201d] shadow-soft md:max-w-none md:rounded-xl md:border md:border-border md:bg-card"
+      className="mx-auto w-full max-w-[19rem] overflow-hidden rounded-[2.25rem] border-[9px] border-[#18201d] bg-[#18201d] shadow-soft md:max-w-none md:rounded-xl md:border md:border-border md:bg-card"
     >
       <div className="hidden items-center gap-1.5 border-b bg-secondary px-3 py-2 md:flex" aria-hidden="true">
         <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
@@ -38,7 +38,7 @@ export function ResponsiveShot({ shot, priority }: { shot: Shot; priority?: bool
         <img
           {...imgProps}
           alt={shot.alt}
-          className="block h-auto w-full aspect-[9/16] rounded-[1.65rem] object-cover object-top md:aspect-auto md:rounded-none"
+          className="block h-auto w-full rounded-[1.65rem] md:rounded-none"
         />
       </picture>
     </div>

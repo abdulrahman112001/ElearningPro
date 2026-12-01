@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 
 const TABS = [
   { key: "teacher", image: SCREENSHOTS.teacherDashboard },
-  { key: "parent", image: SCREENSHOTS.parentDashboard },
+  { key: "parent", image: SCREENSHOTS.parentChild },
   { key: "student", image: SCREENSHOTS.studentDashboard },
 ] as const
 

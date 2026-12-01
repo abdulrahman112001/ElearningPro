@@ -37,6 +37,7 @@ export const SCREENSHOTS = {
   examResults: product("exam-results.webp", 1280, 800, "نتائج الطلاب في الامتحانات: المتفوقون ومن يحتاج متابعة بدرجات مصححة تلقائياً", "m-exam-results.webp"),
   questionBank: product("exam-builder.webp", 1280, 800, "بنك الأسئلة: أسئلة مصنفة بالمادة والوسوم تُعاد استخدامها في أي امتحان", "m-exam-builder.webp"),
   parentDashboard: product("parent-dashboard.webp", 1280, 800, "لوحة ولي الأمر: التقرير الأسبوعي على واتساب وبيانات الابن", "m-parent-dashboard.webp"),
+  parentChild: product("parent-child.webp", 1280, 800, "صفحة الابن عند ولي الأمر: نسبة الحضور ومتوسط الاختبارات والمصاريف المستحقة"),
   studentDashboard: product("student-dashboard.webp", 1280, 800, "لوحة الطالب: النقاط والمستوى والأيام المتتالية والواجبات", "m-student-dashboard.webp"),
   leaderboard: product("student-leaderboard.webp", 1280, 800, "لوحة صدارة المجموعة: ترتيب الطلاب بالنقاط على منصة التتويج", "m-leaderboard.webp"),
   whatsappReport: product("whatsapp-report.webp", 880, 1240, "رسالة واتساب بالتقرير الأسبوعي لولي الأمر: الاختبارات والحضور ورابط التفاصيل"),
@@ -51,6 +52,14 @@ export interface Photo extends SiteImage {
  * Photo slots. Fill with real files (no hotlinking), e.g.
  *   { src: "/images/photos/classroom.webp", width: 1600, height: 1200, ratio: "4/3", alt: "..." }
  */
+const photo = (file: string, width: number, height: number, ratio: string, alt: string): Photo => ({
+  src: `/images/photos/${file}`,
+  width,
+  height,
+  ratio,
+  alt,
+})
+
 export const PHOTOS: {
   /** Teacher at the board in an Egyptian classroom. 4:3 */
   classroom: Photo | null
@@ -58,11 +67,35 @@ export const PHOTOS: {
   teacherDesk: Photo | null
   /** Two students with phones outside a tutoring center. 16:9 */
   studentsOutside: Photo | null
-  /** Close-up of a parent reading a WhatsApp message. 16:9 (also the video poster) */
+  /** Close-up of a parent reading a WhatsApp message. 16:9 */
   parentWhatsapp: Photo | null
 } = {
-  classroom: null,
-  teacherDesk: null,
-  studentsOutside: null,
-  parentWhatsapp: null,
+  classroom: photo(
+    "classroom.webp",
+    1440,
+    1080,
+    "4/3",
+    "مدرس واقف على السبورة في فصل سنتر، وطلاب قاعدين على مكاتب صغيرة"
+  ),
+  teacherDesk: photo(
+    "teacher-desk.webp",
+    1600,
+    1067,
+    "3/2",
+    "مدرس قاعد على مكتبه قدام لاب توب وجانبه دفاتر حضور ورقية"
+  ),
+  studentsOutside: photo(
+    "students-outside.webp",
+    1600,
+    900,
+    "16/9",
+    "طالبين واقفين على باب السنتر وبصّين على موبايل واحد"
+  ),
+  parentWhatsapp: photo(
+    "parent-whatsapp.webp",
+    1600,
+    900,
+    "16/9",
+    "ولي أمر قاعد في البيت وبقرأ رسالة واتساب على موبايله"
+  ),
 }

@@ -9,7 +9,6 @@ import { useEffect, useRef, useState } from "react"
 import {
   Menu,
   X,
-  Search,
   Moon,
   Sun,
   Globe,
@@ -21,7 +20,6 @@ import {
   Heart,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -127,7 +125,6 @@ export function Navbar() {
   const { theme, setTheme } = useTheme()
   const { data: session } = useSession()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isSearchOpen, setIsSearchOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
 
@@ -202,34 +199,8 @@ export function Navbar() {
           className={isDashboard ? "lg:ms-3" : "ms-4"}
         />
 
-        {/* Course search: for signed-in learners only (the public site targets teachers) */}
-        <div className={cn("ms-auto hidden w-full max-w-xs flex-1 xl:max-w-sm", session?.user ? "md:flex" : "!hidden")}>
-          <form action="/courses" method="get" role="search" className="relative w-full">
-            <Search className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              name="search"
-              type="search"
-              placeholder={t("hero.searchPlaceholder")}
-              aria-label={t("common.search")}
-              className="h-9 rounded-full border-border/60 bg-muted/50 pe-4 ps-10 shadow-none transition-colors placeholder:text-muted-foreground/80 hover:bg-muted focus-visible:border-input focus-visible:bg-background"
-            />
-          </form>
-        </div>
-
         {/* End Section */}
         <div className="ms-auto flex items-center gap-2 md:ms-0">
-          {/* Mobile Search Toggle */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className={cn(iconButton, "md:hidden", !session?.user && "hidden")}
-            onClick={() => setIsSearchOpen(!isSearchOpen)}
-            aria-label={t("common.search")}
-            aria-expanded={isSearchOpen}
-          >
-            <Search className="h-[1.125rem] w-[1.125rem]" />
-          </Button>
-
           {/* Theme + language: one segmented pill */}
           <div className="flex h-11 items-center gap-0.5 rounded-full border border-border/60 bg-muted/50 md:h-9 md:p-0.5">
             <Tip label={t("a11y.toggleTheme")}>
@@ -360,25 +331,6 @@ export function Navbar() {
           </Button>
         </div>
       </nav>
-
-      {/* Mobile Search */}
-      {isSearchOpen && (
-        <div className="animate-slide-down border-t bg-background/95 md:hidden">
-          <div className="container py-3">
-            <form action="/courses" method="get" role="search" className="relative">
-              <Search className="pointer-events-none absolute start-3 top-1/2 z-10 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                name="search"
-                type="search"
-                placeholder={t("hero.searchPlaceholder")}
-                aria-label={t("common.search")}
-                className="h-10 bg-muted/60 pe-4 ps-9"
-                autoFocus
-              />
-            </form>
-          </div>
-        </div>
-      )}
 
       {/* Mobile Menu */}
       {isMenuOpen && (

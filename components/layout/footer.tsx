@@ -15,10 +15,12 @@ import { SOCIAL_LINKS } from "@/lib/site-config"
 export function Footer() {
   const t = useTranslations()
 
+  // Marketing anchors, not the learner marketplace: the public site sells to
+  // centers and teachers, and /courses still holds test courses.
   const quickLinks = [
-    { href: "/courses", label: t("navigation.courses") },
-    { href: "/categories", label: t("navigation.categories") },
-    { href: "/instructors", label: t("navigation.instructors") },
+    { href: "/#features", label: t("navigation.features") },
+    { href: "/#savings", label: t("landing.savings.title") },
+    { href: "/#inside", label: t("landing.inside.title") },
     { href: "/pricing", label: t("navigation.pricing") },
     { href: "/about", label: t("navigation.about") },
   ]
@@ -62,7 +64,7 @@ export function Footer() {
               <BrandLogo />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              {t("footer.aboutText")}
+              {t("landing.hero.titleSub")}
             </p>
 
           </div>

@@ -41,38 +41,40 @@ const cairoLatin = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "E-Learning Platform | منصة التعلم الإلكتروني",
-    template: "%s | E-Learning Platform",
+    default: "E-Learn | منصة إدارة السناتر والمدرسين",
+    template: "%s | E-Learn",
   },
   description:
-    "منصة تعليمية متكاملة تقدم آلاف الكورسات في البرمجة والتصميم والتسويق والمزيد",
+    "حضور بـ QR، مصاريف شهرية، امتحانات بتتصحح لوحدها، وتقرير أسبوعي لولي الأمر على واتساب. منصة للسناتر والمدرسين الخصوصيين في مصر.",
   keywords: [
-    "e-learning",
-    "online courses",
-    "education",
-    "programming",
-    "design",
-    "تعليم",
-    "كورسات",
-    "دورات تدريبية",
+    "سنتر",
+    "سناتر",
+    "دروس خصوصية",
+    "مدرسين",
+    "إدارة سنتر",
+    "حضور وغياب",
+    "مصاريف الطلاب",
+    "امتحانات",
+    "متابعة ولي الأمر",
+    "tutoring center Egypt",
   ],
-  authors: [{ name: "E-Learning Platform" }],
-  creator: "E-Learning Platform",
+  authors: [{ name: "E-Learn" }],
+  creator: "E-Learn",
   openGraph: {
     type: "website",
     locale: "ar_EG",
     alternateLocale: "en_US",
     url: process.env.NEXT_PUBLIC_APP_URL,
-    siteName: "E-Learning Platform",
-    title: "E-Learning Platform | منصة التعلم الإلكتروني",
+    siteName: "E-Learn",
+    title: "E-Learn | منصة إدارة السناتر والمدرسين",
     description:
-      "منصة تعليمية متكاملة تقدم آلاف الكورسات في البرمجة والتصميم والتسويق والمزيد",
+      "حضور، مصاريف، امتحانات، وتقرير أسبوعي لولي الأمر على واتساب. منصة للسناتر والمدرسين الخصوصيين في مصر.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "E-Learning Platform | منصة التعلم الإلكتروني",
+    title: "E-Learn | منصة إدارة السناتر والمدرسين",
     description:
-      "منصة تعليمية متكاملة تقدم آلاف الكورسات في البرمجة والتصميم والتسويق والمزيد",
+      "حضور، مصاريف، امتحانات، وتقرير أسبوعي لولي الأمر على واتساب. منصة للسناتر والمدرسين الخصوصيين في مصر.",
   },
   robots: {
     index: true,
