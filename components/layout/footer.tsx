@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { BrandLogo } from "@/components/layout/navbar"
+import { SOCIAL_LINKS } from "@/lib/site-config"
 
 export function Footer() {
   const t = useTranslations()
@@ -35,13 +36,9 @@ export function Footer() {
     { href: "/privacy", label: t("footer.privacyPolicy") },
   ]
 
-  const socialLinks = [
-    { href: "#", icon: Facebook, label: "Facebook" },
-    { href: "#", icon: Twitter, label: "Twitter" },
-    { href: "#", icon: Instagram, label: "Instagram" },
-    { href: "#", icon: Youtube, label: "YouTube" },
-    { href: "#", icon: Linkedin, label: "LinkedIn" },
-  ]
+  const socialIcons = { facebook: Facebook, twitter: Twitter, instagram: Instagram, youtube: Youtube, linkedin: Linkedin } as const
+  // Only profiles configured in lib/site-config.ts (no placeholder "#" links)
+  const socialLinks = SOCIAL_LINKS.map((s) => ({ href: s.url, icon: socialIcons[s.key as keyof typeof socialIcons], label: s.label }))
 
   const columns = [
     { title: t("footer.quickLinks"), links: quickLinks },
@@ -118,24 +115,28 @@ export function Footer() {
             © {new Date().getFullYear()} E-Learn. {t("footer.allRightsReserved")}
           </p>
 
+          {socialLinks.length > 0 && (
           <div className="flex items-center gap-3">
             <span className="text-sm text-muted-foreground">
               {t("footer.followUs")}:
             </span>
             <div className="flex gap-1">
               {socialLinks.map((social) => (
-                <Link
+                <a
                   key={social.label}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   aria-label={social.label}
                   className="flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
                   <social.icon className="h-4 w-4" />
                   <span className="sr-only">{social.label}</span>
-                </Link>
+                </a>
               ))}
             </div>
           </div>
+          )}
         </div>
       </div>
     </footer>
