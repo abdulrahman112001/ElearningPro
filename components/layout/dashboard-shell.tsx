@@ -88,7 +88,7 @@ export function DashboardShell({
         {/* Desktop sidebar */}
         <aside className="sticky top-16 hidden h-[calc(100vh-4rem)] w-64 shrink-0 flex-col border-e bg-card/60 backdrop-blur-sm lg:flex xl:w-72">
           <div className="flex items-center gap-3 px-5 pb-4 pt-6">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-sm shadow-primary/25">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm shadow-primary/25">
               <PanelIcon className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="min-w-0">

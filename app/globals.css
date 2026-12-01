@@ -5,100 +5,104 @@
 /* =====================================================================
    Design tokens
    ---------------------------------------------------------------------
-   Calm, premium SaaS palette: cool slate neutrals + one indigo brand
-   colour, with emerald (success), amber (warning), sky (info) and rose
-   (danger) as semantic accents. Values are bare HSL channels so they can
+   Warm, trustworthy palette: cream/sand surfaces, deep green brand colour
+   and a single terracotta accent (--warm). Semantic colours stay distinct
+   from the brand green. Values are bare HSL channels so they can
    be used with Tailwind opacity modifiers, e.g. `bg-primary/10`.
    ===================================================================== */
 @layer base {
   :root {
-    /* Surfaces */
-    --background: 220 23% 98%;
-    --foreground: 222 47% 11%;
-    --card: 0 0% 100%;
-    --card-foreground: 222 47% 11%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 222 47% 11%;
+    /* Surfaces: warm cream paper, not cold grey */
+    --background: 40 36% 96%;
+    --foreground: 168 28% 11%;
+    --card: 40 45% 99%;
+    --card-foreground: 168 28% 11%;
+    --popover: 40 45% 99%;
+    --popover-foreground: 168 28% 11%;
 
-    /* Brand */
-    --primary: 243 75% 59%;
-    --primary-foreground: 0 0% 100%;
+    /* Brand: deep green */
+    --primary: 168 70% 21%;
+    --primary-foreground: 40 40% 97%;
 
-    /* Neutrals */
-    --secondary: 220 16% 95%;
-    --secondary-foreground: 222 40% 16%;
-    --muted: 220 16% 95%;
-    --muted-foreground: 216 14% 43%;
-    --accent: 238 60% 96.5%;
-    --accent-foreground: 243 60% 38%;
+    /* Neutrals (sand) */
+    --secondary: 38 28% 92%;
+    --secondary-foreground: 168 28% 14%;
+    --muted: 38 25% 93%;
+    --muted-foreground: 168 12% 34%;
+    --accent: 160 28% 91%;
+    --accent-foreground: 168 60% 17%;
+
+    /* One warm accent for CTAs and highlights */
+    --warm: 21 82% 42%;
+    --warm-foreground: 40 40% 98%;
 
     /* Semantic */
-    --destructive: 347 77% 50%;
+    --destructive: 5 70% 44%;
     --destructive-foreground: 0 0% 100%;
-    --success: 161 84% 30%;
+    --success: 150 60% 27%;
     --success-foreground: 0 0% 100%;
-    --warning: 38 92% 50%;
+    --warning: 36 92% 46%;
     --warning-foreground: 26 83% 14%;
-    --info: 200 90% 40%;
+    --info: 200 70% 36%;
     --info-foreground: 0 0% 100%;
 
     /* Lines & focus */
-    --border: 220 14% 90%;
-    --input: 220 14% 86%;
-    --ring: 243 75% 59%;
+    --border: 38 22% 85%;
+    --input: 38 20% 79%;
+    --ring: 168 70% 21%;
 
-    /* Shape: cards use --radius (rounded-lg), controls use rounded-md (0.5rem) */
     --radius: 0.75rem;
-
-    /* Shadows are tinted with this colour (see tailwind boxShadow) */
-    --shadow-color: 222 40% 20%;
+    --shadow-color: 168 30% 14%;
 
     /* Charts */
-    --chart-1: 243 75% 59%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 262 70% 62%;
-    --chart-4: 38 92% 50%;
-    --chart-5: 347 77% 56%;
+    --chart-1: 168 70% 28%;
+    --chart-2: 21 82% 48%;
+    --chart-3: 200 60% 40%;
+    --chart-4: 38 90% 50%;
+    --chart-5: 5 70% 52%;
   }
 
   .dark {
-    --background: 224 32% 6%;
-    --foreground: 214 32% 96%;
-    --card: 224 26% 9%;
-    --card-foreground: 214 32% 96%;
-    --popover: 224 26% 10%;
-    --popover-foreground: 214 32% 96%;
+    --background: 168 22% 7%;
+    --foreground: 40 30% 94%;
+    --card: 168 18% 10%;
+    --card-foreground: 40 30% 94%;
+    --popover: 168 18% 11%;
+    --popover-foreground: 40 30% 94%;
 
-    --primary: 243 85% 69%;
-    --primary-foreground: 240 30% 8%;
+    --primary: 164 52% 48%;
+    --primary-foreground: 168 40% 8%;
 
-    --secondary: 223 20% 14%;
-    --secondary-foreground: 214 32% 94%;
-    --muted: 223 20% 13%;
-    --muted-foreground: 217 14% 64%;
-    --accent: 240 28% 17%;
-    --accent-foreground: 240 90% 88%;
+    --secondary: 168 14% 15%;
+    --secondary-foreground: 40 30% 92%;
+    --muted: 168 14% 14%;
+    --muted-foreground: 40 10% 66%;
+    --accent: 168 16% 18%;
+    --accent-foreground: 160 40% 85%;
 
-    --destructive: 350 80% 62%;
+    --warm: 24 85% 58%;
+    --warm-foreground: 168 40% 8%;
+
+    --destructive: 5 75% 60%;
     --destructive-foreground: 0 0% 100%;
-    --success: 158 64% 46%;
+    --success: 150 55% 46%;
     --success-foreground: 160 80% 7%;
     --warning: 38 92% 56%;
     --warning-foreground: 26 83% 10%;
-    --info: 199 89% 58%;
+    --info: 199 80% 58%;
     --info-foreground: 200 80% 8%;
 
-    --border: 223 18% 16%;
-    --input: 223 18% 21%;
-    --ring: 243 85% 69%;
+    --border: 168 14% 18%;
+    --input: 168 14% 22%;
+    --ring: 164 52% 48%;
 
     --shadow-color: 0 0% 0%;
 
-    --chart-1: 243 85% 69%;
-    --chart-2: 168 60% 46%;
-    --chart-3: 262 80% 72%;
+    --chart-1: 164 52% 52%;
+    --chart-2: 24 85% 60%;
+    --chart-3: 199 70% 58%;
     --chart-4: 38 92% 56%;
-    --chart-5: 347 80% 64%;
+    --chart-5: 5 75% 62%;
   }
 }
 
@@ -109,6 +113,17 @@
 
   html {
     -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Arabic reads best with generous line height; headings stay tighter */
+  html[dir="rtl"] body {
+    line-height: 1.7;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.25;
   }
 
   body {
@@ -249,12 +264,8 @@ input[type="password"]::-webkit-clear-button {
 /* Gradient Text — explicit stops per theme so the headline stays bold
    and legible instead of washing out to a pastel tint on a light background */
 .gradient-text {
-  @apply bg-clip-text text-transparent;
-  background-image: linear-gradient(90deg, hsl(243 78% 50%), hsl(262 76% 52%));
-}
-
-.dark .gradient-text {
-  background-image: linear-gradient(90deg, hsl(243 92% 76%), hsl(262 88% 78%));
+  /* Kept as a class name for existing markup; the brand no longer uses gradients */
+  color: hsl(var(--primary));
 }
 
 /* Card Hover Effect */
@@ -349,13 +360,13 @@ input[type="password"]::-webkit-clear-button {
   z-index: -1;
   background-image:
     radial-gradient(45% 60% at 20% 10%, hsl(var(--primary) / 0.16), transparent 65%),
-    radial-gradient(40% 55% at 85% 15%, hsl(262 70% 60% / 0.12), transparent 65%),
-    radial-gradient(50% 50% at 50% 100%, hsl(173 58% 39% / 0.08), transparent 65%);
+    radial-gradient(40% 55% at 85% 15%, hsl(var(--warm) / 0.08), transparent 65%),
+    radial-gradient(50% 50% at 50% 100%, hsl(var(--primary) / 0.05), transparent 65%);
 }
 
 /* Glassy elevated surface for floating cards on top of mesh/hero backgrounds */
 .glass-card {
-  @apply border border-white/40 bg-white/75 backdrop-blur-xl dark:border-white/10 dark:bg-white/5;
+  @apply border bg-card shadow-soft;
 }
 
 /* Coloured glow shadow for primary CTAs and highlighted cards */
@@ -387,8 +398,8 @@ input[type="password"]::-webkit-clear-button {
   background: linear-gradient(
     135deg,
     hsl(var(--primary)),
-    hsl(262 70% 62%),
-    hsl(173 58% 39%)
+    hsl(var(--warm)),
+    hsl(var(--primary))
   );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
@@ -478,7 +489,7 @@ html.lenis body {
   height: 40rem;
   top: -8rem;
   inset-inline-end: -8rem;
-  background: radial-gradient(closest-side, hsl(262 80% 62% / 0.22), transparent);
+  background: radial-gradient(closest-side, hsl(var(--warm) / 0.14), transparent);
   animation: aurora-b 27s ease-in-out infinite alternate;
 }
 .aurora-blob-3 {
@@ -486,14 +497,14 @@ html.lenis body {
   height: 36rem;
   bottom: -16rem;
   inset-inline-start: 30%;
-  background: radial-gradient(closest-side, hsl(173 70% 45% / 0.14), transparent);
+  background: radial-gradient(closest-side, hsl(var(--primary) / 0.1), transparent);
   animation: aurora-c 31s ease-in-out infinite alternate;
 }
 .dark .aurora-blob-1 {
   background: radial-gradient(closest-side, hsl(var(--primary) / 0.34), transparent);
 }
 .dark .aurora-blob-2 {
-  background: radial-gradient(closest-side, hsl(262 80% 62% / 0.3), transparent);
+  background: radial-gradient(closest-side, hsl(var(--warm) / 0.2), transparent);
 }
 @keyframes aurora-a {
   to {

@@ -108,7 +108,7 @@ export default function AchievementsPage() {
                 <div className="space-y-1.5">
                   <div className="h-2.5 w-full overflow-hidden rounded-full bg-muted">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-700 rtl:bg-gradient-to-l"
+                      className="h-full rounded-full bg-primary transition-all duration-700"
                       style={{ width: `${data.level.progress}%` }}
                     />
                   </div>
@@ -173,7 +173,7 @@ export default function AchievementsPage() {
                     className={cn(
                       "flex h-12 w-12 items-center justify-center rounded-full",
                       b.earned
-                        ? "bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-sm"
+                        ? "bg-primary text-primary-foreground shadow-sm"
                         : "bg-muted text-muted-foreground grayscale"
                     )}
                   >

@@ -12,7 +12,9 @@ const buttonVariants = cva(
         default:
           "btn-shine bg-primary text-primary-foreground shadow-sm shadow-primary/20 hover:bg-primary/90 hover:shadow-md hover:shadow-primary/25",
         gradient:
-          "btn-shine bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 bg-[length:180%_auto] bg-[position:0%_0] text-white shadow-sm shadow-primary/25 hover:bg-[position:100%_0] hover:shadow-md hover:shadow-primary/30",
+          "btn-shine bg-primary text-primary-foreground shadow-sm shadow-primary/25 hover:bg-primary/90 hover:shadow-md hover:shadow-primary/30",
+        warm:
+          "btn-shine bg-warm text-warm-foreground shadow-sm shadow-warm/30 hover:bg-warm/90 hover:shadow-md hover:shadow-warm/40",
         destructive:
           "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:

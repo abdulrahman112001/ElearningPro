@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next"
 
-const THEME_COLOR = "#4f46e5"
+const THEME_COLOR = "#10594a"
 
 /** Web app manifest: makes the platform installable as a mobile app. */
 export default function manifest(): MetadataRoute.Manifest {
@@ -15,7 +15,7 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#ffffff",
+    background_color: "#f7f3eb",
     theme_color: THEME_COLOR,
     categories: ["education"],
     icons: [

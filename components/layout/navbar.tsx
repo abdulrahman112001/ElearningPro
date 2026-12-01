@@ -40,7 +40,7 @@ import { dashboardPathForRole } from "@/lib/dashboard-path"
 export function BrandLogo({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
-      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 via-indigo-600 to-violet-600 shadow-sm shadow-primary/30 ring-1 ring-inset ring-white/15">
+      <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary shadow-sm shadow-primary/30">
         <GraduationCap className="h-5 w-5 text-white" aria-hidden="true" />
       </span>
       <span className="text-lg font-bold tracking-normal">E-Learn</span>

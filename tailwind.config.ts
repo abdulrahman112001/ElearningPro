@@ -73,6 +73,10 @@ const config: Config = {
           DEFAULT: "hsl(var(--info))",
           foreground: "hsl(var(--info-foreground))",
         },
+        warm: {
+          DEFAULT: "hsl(var(--warm))",
+          foreground: "hsl(var(--warm-foreground))",
+        },
         chart: {
           "1": "hsl(var(--chart-1))",
           "2": "hsl(var(--chart-2))",
@@ -98,12 +102,13 @@ const config: Config = {
       fontFamily: {
         sans: [
           "var(--font-inter)",
-          "var(--font-arabic)",
+          "var(--font-cairo-ar)",
           "system-ui",
           "sans-serif",
         ],
         arabic: [
-          "var(--font-arabic)",
+          "var(--font-cairo-ar)",
+          "var(--font-cairo-lat)",
           "var(--font-inter)",
           "system-ui",
           "sans-serif",

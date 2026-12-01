@@ -8,12 +8,12 @@ import { cn } from "@/lib/utils"
  * the same course always keeps the same colours.
  */
 const PALETTES: ReadonlyArray<readonly [string, string, string]> = [
-  ["#4f46e5", "#7c3aed", "#a78bfa"], // indigo -> violet
+  ["#10594a", "#1f7a63", "#8fd3b8"], // deep green
   ["#0891b2", "#0d9488", "#5eead4"], // cyan -> teal
   ["#e11d48", "#f97316", "#fdba74"], // rose -> orange
   ["#059669", "#65a30d", "#bef264"], // emerald -> lime
   ["#2563eb", "#0ea5e9", "#7dd3fc"], // blue -> sky
-  ["#c026d3", "#7c3aed", "#f0abfc"], // fuchsia -> purple
+  ["#8a5a2b", "#b9803f", "#f1d3a1"], // sand -> brown
 ]
 
 function hash(seed: string): number {

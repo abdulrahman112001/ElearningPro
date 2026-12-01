@@ -18,7 +18,7 @@ export default async function AuthLayout({
       </div>
 
       {/* Right Side - Branding */}
-      <div className="bg-mesh-brand relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-indigo-700 via-violet-700 to-fuchsia-700 p-12 text-white lg:flex">
+      <div className="relative hidden flex-col justify-between overflow-hidden bg-[hsl(168,70%,17%)] p-12 text-white lg:flex">
         <AuroraBackground className="z-0 opacity-70 mix-blend-soft-light" />
         <div aria-hidden="true" className="absolute inset-0 opacity-25 [background-image:radial-gradient(rgba(255,255,255,.4)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,#000_30%,transparent_80%)]" />
 

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next"
-import { Inter, IBM_Plex_Sans_Arabic } from "next/font/google"
+import { Inter } from "next/font/google"
+import localFont from "next/font/local"
 import { NextIntlClientProvider } from "next-intl"
 import { getLocale, getMessages } from "next-intl/server"
 import { ThemeProvider } from "@/components/providers/theme-provider"
@@ -20,12 +21,20 @@ const inter = Inter({
   preload: false,
 })
 
-// IBM Plex Sans Arabic: a modern, highly legible UI face with matching
-// Latin glyphs, so mixed Arabic/English strings share one rhythm.
-const plexArabic = IBM_Plex_Sans_Arabic({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-arabic",
+// Cairo, self-hosted (SIL OFL). One variable file per script covers every
+// weight (400/600/700 are what the design uses). The Arabic file is preloaded
+// because it paints the headline; the stack falls back glyph by glyph.
+const cairoArabic = localFont({
+  src: "./fonts/cairo-arabic-wght-normal.woff2",
+  weight: "200 1000",
+  variable: "--font-cairo-ar",
+  display: "swap",
+  preload: true,
+})
+const cairoLatin = localFont({
+  src: "./fonts/cairo-latin-wght-normal.woff2",
+  weight: "200 1000",
+  variable: "--font-cairo-lat",
   display: "swap",
   preload: false,
 })
@@ -91,8 +100,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#4f46e5" },
-    { media: "(prefers-color-scheme: dark)", color: "#1e1b4b" },
+    { media: "(prefers-color-scheme: light)", color: "#f7f3eb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1512" },
   ],
 }
 
@@ -117,12 +126,12 @@ export default async function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: MOTION_BOOT }} />
       </head>
       <body
-        className={`${inter.variable} ${plexArabic.variable} ${
+        className={`${inter.variable} ${cairoArabic.variable} ${cairoLatin.variable} ${
           isRTL ? "font-arabic" : "font-sans"
         } antialiased`}
       >
         <NextTopLoader
-          color="#5046e5"
+          color="#10594a"
           initialPosition={0.08}
           crawlSpeed={200}
           height={3}
