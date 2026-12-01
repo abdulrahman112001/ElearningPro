@@ -1,6 +1,4 @@
 import * as React from "react"
-import { Reveal } from "@/components/motion/reveal"
-import { TextReveal } from "@/components/motion/text-reveal"
 import { cn } from "@/lib/utils"
 
 interface PageHeroProps {
@@ -25,22 +23,16 @@ export function PageHero({ title, description, eyebrow, align = "start", childre
       <div className="container">
         <div className={cn("max-w-3xl", center && "mx-auto text-center")}>
           {eyebrow && (
-            <Reveal y={12} duration={0.6}>
-              <span className="eyebrow mb-4">{eyebrow}</span>
-            </Reveal>
+            <p className="eyebrow mb-4">{eyebrow}</p>
           )}
           <h1 className="mb-4 text-balance text-3xl font-extrabold leading-snug md:text-5xl">
-            <TextReveal text={title} wordClassName="gradient-text" />
+            <span className="text-primary">{title}</span>
           </h1>
           {description && (
-            <Reveal y={14} delay={0.25} duration={0.8}>
-              <p className="text-base text-muted-foreground md:text-lg">{description}</p>
-            </Reveal>
+            <p className="text-base text-muted-foreground md:text-lg">{description}</p>
           )}
           {children && (
-            <Reveal y={14} delay={0.35} duration={0.8} className="mt-6">
-              {children}
-            </Reveal>
+            <div className="mt-6">{children}</div>
           )}
         </div>
       </div>
