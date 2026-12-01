@@ -1,243 +1,103 @@
 import { Metadata } from "next"
 import Link from "next/link"
 import { getTranslations } from "next-intl/server"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Check, ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Check, X, Star, Zap, Crown, Sparkles } from "lucide-react"
 import { PageHero } from "@/components/shared/page-hero"
 import { Reveal } from "@/components/motion/reveal"
+import { TEACHER_PLAN } from "@/lib/pricing"
+import { whatsappUrl } from "@/lib/site-config"
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("pricing")
+  const t = await getTranslations("teacherPricing")
   return {
     title: t("title"),
     description: t("description"),
   }
 }
 
+/**
+ * Presentation only: one monthly subscription per teacher, by student count,
+ * with a free trial. No per-course prices. Values come from lib/pricing.ts.
+ */
 export default async function PricingPage() {
-  const t = await getTranslations("pricing")
+  const t = await getTranslations("teacherPricing")
+  const { priceEgp, maxStudents, trialDays } = TEACHER_PLAN
+  const price = new Intl.NumberFormat("en-US").format(priceEgp)
 
-  const plans = [
-    {
-      id: "free",
-      name: t("freePlan"),
-      description: t("freePlanDescription"),
-      price: 0,
-      priceLabel: t("free"),
-      icon: Sparkles,
-      popular: false,
-      features: [
-        { text: t("accessFreeCourses"), included: true },
-        { text: t("communityAccess"), included: true },
-        { text: t("basicSupport"), included: true },
-        { text: t("certificate"), included: false },
-        { text: t("downloadResources"), included: false },
-        { text: t("prioritySupport"), included: false },
-        { text: t("liveClasses"), included: false },
-      ],
-      cta: t("getStarted"),
-      href: "/register",
-    },
-    {
-      id: "monthly",
-      name: t("monthlyPlan"),
-      description: t("monthlyPlanDescription"),
-      price: 99,
-      priceLabel: `99 ${t("currency")}/${t("month")}`,
-      icon: Star,
-      popular: true,
-      features: [
-        { text: t("accessAllCourses"), included: true },
-        { text: t("communityAccess"), included: true },
-        { text: t("prioritySupport"), included: true },
-        { text: t("certificate"), included: true },
-        { text: t("downloadResources"), included: true },
-        { text: t("liveClasses"), included: true },
-        { text: t("monthlyWebinars"), included: false },
-      ],
-      cta: t("subscribe"),
-      href: "/checkout/subscription?plan=monthly",
-    },
-    {
-      id: "yearly",
-      name: t("yearlyPlan"),
-      description: t("yearlyPlanDescription"),
-      price: 799,
-      priceLabel: `799 ${t("currency")}/${t("year")}`,
-      originalPrice: 1188,
-      discount: "33%",
-      icon: Zap,
-      popular: false,
-      features: [
-        { text: t("accessAllCourses"), included: true },
-        { text: t("communityAccess"), included: true },
-        { text: t("prioritySupport"), included: true },
-        { text: t("certificate"), included: true },
-        { text: t("downloadResources"), included: true },
-        { text: t("liveClasses"), included: true },
-        { text: t("monthlyWebinars"), included: true },
-      ],
-      cta: t("subscribe"),
-      href: "/checkout/subscription?plan=yearly",
-    },
-    {
-      id: "lifetime",
-      name: t("lifetimePlan"),
-      description: t("lifetimePlanDescription"),
-      price: 2999,
-      priceLabel: `2999 ${t("currency")}`,
-      icon: Crown,
-      popular: false,
-      features: [
-        { text: t("accessAllCourses"), included: true },
-        { text: t("communityAccess"), included: true },
-        { text: t("vipSupport"), included: true },
-        { text: t("certificate"), included: true },
-        { text: t("downloadResources"), included: true },
-        { text: t("liveClasses"), included: true },
-        { text: t("monthlyWebinars"), included: true },
-        { text: t("oneOnOneSessions"), included: true },
-      ],
-      cta: t("getLifetime"),
-      href: "/checkout/subscription?plan=lifetime",
-    },
-  ]
-
-  const faqs = [
-    { q: t("faq1Question"), a: t("faq1Answer") },
-    { q: t("faq2Question"), a: t("faq2Answer") },
-    { q: t("faq3Question"), a: t("faq3Answer") },
-    { q: t("faq4Question"), a: t("faq4Answer") },
-  ]
+  const features = [t("f1"), t("f2"), t("f3"), t("f4"), t("f5"), t("f6")]
+  const faqs = [1, 2, 3, 4].map((n) => ({
+    q: t(`q${n}`),
+    a: t(`a${n}`, { days: trialDays }),
+  }))
 
   return (
     <div className="min-h-screen">
       <PageHero align="center" title={t("title")} description={t("description")} />
-      <div className="container mx-auto px-4 pb-12 pt-4">
-        {/* Pricing Cards */}
-        <Reveal stagger={0.1} y={30} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-          {plans.map((plan) => {
-            const Icon = plan.icon
-            return (
-              <div key={plan.id} data-reveal-item className="h-full">
-              <Card
-                className={`relative h-full overflow-hidden ${
-                  plan.popular
-                    ? "border-primary shadow-glow-lg lg:scale-105"
-                    : "hover:-translate-y-1 hover:border-primary/40 hover:shadow-elevated"
-                } transition-all duration-300`}
-              >
-                {plan.popular && (
-                  <div className="absolute top-0 start-0 end-0 bg-primary text-primary-foreground text-center py-1 text-sm font-medium">
-                    {t("mostPopular")}
-                  </div>
-                )}
 
-                <CardHeader className={plan.popular ? "pt-10" : ""}>
-                  <div className="flex items-center gap-2 mb-2">
-                    <Icon className="h-6 w-6 text-primary" />
-                    <CardTitle className="text-xl">{plan.name}</CardTitle>
-                  </div>
-                  <p className="text-sm text-muted-foreground">
-                    {plan.description}
-                  </p>
-                </CardHeader>
+      <div className="container px-4 pb-16 pt-4">
+        <Reveal y={30} className="mx-auto max-w-lg">
+          <div className="relative overflow-hidden rounded-3xl border-2 border-primary bg-card p-8 shadow-glow-lg">
+            <span className="absolute inset-x-0 top-0 bg-primary py-1.5 text-center text-sm font-semibold text-primary-foreground">
+              {t("trial", { days: trialDays })}
+            </span>
 
-                <CardContent className="space-y-6">
-                  {/* Price */}
-                  <div className="text-center py-4 border-y">
-                    {plan.discount && (
-                      <Badge className="mb-2 bg-green-500">
-                        {t("save")} {plan.discount}
-                      </Badge>
-                    )}
-                    <div className="flex items-baseline justify-center gap-1">
-                      <span className="text-4xl font-bold">{plan.price}</span>
-                      {plan.price > 0 && (
-                        <span className="text-muted-foreground">
-                          {t("currency")}
-                        </span>
-                      )}
-                    </div>
-                    {plan.originalPrice && (
-                      <p className="text-sm text-muted-foreground line-through">
-                        {plan.originalPrice} {t("currency")}
-                      </p>
-                    )}
-                    {plan.price === 0 && (
-                      <p className="text-lg font-semibold text-green-600">
-                        {t("free")}
-                      </p>
-                    )}
-                  </div>
+            <div className="mt-8 text-center">
+              <h2 className="text-xl font-bold">{t("planName")}</h2>
+              <p className="mt-1 text-muted-foreground">{t("upTo", { count: maxStudents })}</p>
 
-                  {/* Features */}
-                  <ul className="space-y-3">
-                    {plan.features.map((feature, index) => (
-                      <li key={index} className="flex items-start gap-2">
-                        {feature.included ? (
-                          <Check className="h-5 w-5 text-green-500 flex-shrink-0 mt-0.5" />
-                        ) : (
-                          <X className="h-5 w-5 text-muted-foreground flex-shrink-0 mt-0.5" />
-                        )}
-                        <span
-                          className={
-                            feature.included ? "" : "text-muted-foreground"
-                          }
-                        >
-                          {feature.text}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
+              <p className="mt-6 flex items-baseline justify-center gap-2">
+                <span className="text-6xl font-extrabold tabular-nums">{price}</span>
+                <span className="text-muted-foreground">{t("perMonth")}</span>
+              </p>
+            </div>
 
-                  {/* CTA Button */}
-                  <Button
-                    asChild
-                    className="w-full"
-                    variant={plan.popular ? "default" : "outline"}
-                    size="lg"
-                  >
-                    <Link href={plan.href}>{plan.cta}</Link>
-                  </Button>
-                </CardContent>
-              </Card>
-              </div>
-            )
-          })}
+            <p className="mt-8 mb-3 text-sm font-semibold text-muted-foreground">{t("featuresTitle")}</p>
+            <ul className="space-y-3">
+              {features.map((f) => (
+                <li key={f} className="flex items-start gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-success/10 text-success">
+                    <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+
+            <Button asChild size="xl" variant="gradient" className="mt-8 w-full">
+              <Link href="/register?role=instructor">{t("startTrial")}</Link>
+            </Button>
+          </div>
         </Reveal>
 
-        {/* FAQ Section */}
-        <div className="max-w-3xl mx-auto">
-          <h2 className="text-3xl font-bold text-center mb-8">
+        <Reveal y={24} className="mx-auto mt-8 max-w-lg">
+          <div className="rounded-2xl border bg-muted/40 p-6 text-center">
+            <h3 className="font-bold">{t("moreTitle", { count: maxStudents })}</h3>
+            <p className="mt-1 text-sm text-muted-foreground">{t("moreDesc")}</p>
+            <Button asChild variant="outline" className="mt-4">
+              <a href={whatsappUrl(t("whatsappMessage"))} target="_blank" rel="noopener noreferrer">
+                {t("moreCta")}
+              </a>
+            </Button>
+          </div>
+        </Reveal>
+
+        <section className="mx-auto mt-16 max-w-3xl" aria-labelledby="pricing-faq">
+          <h2 id="pricing-faq" className="mb-8 text-center text-3xl font-bold">
             {t("faqTitle")}
           </h2>
-          <div className="space-y-4">
-            {faqs.map((faq, index) => (
-              <Card key={index}>
-                <CardHeader>
-                  <CardTitle className="text-lg">{faq.q}</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-muted-foreground">{faq.a}</p>
-                </CardContent>
-              </Card>
+          <div className="space-y-3">
+            {faqs.map((faq) => (
+              <details key={faq.q} className="group rounded-xl border bg-card p-5 shadow-soft open:shadow-elevated">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+                  {faq.q}
+                  <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+                </summary>
+                <p className="mt-3 leading-relaxed text-muted-foreground">{faq.a}</p>
+              </details>
             ))}
           </div>
-        </div>
-
-        {/* Contact CTA */}
-        <div className="text-center mt-16 p-8 bg-muted/50 rounded-2xl">
-          <h3 className="text-2xl font-bold mb-4">{t("needHelp")}</h3>
-          <p className="text-muted-foreground mb-6">
-            {t("contactDescription")}
-          </p>
-          <Button asChild size="lg">
-            <Link href="/contact">{t("contactUs")}</Link>
-          </Button>
-        </div>
+        </section>
       </div>
     </div>
   )
