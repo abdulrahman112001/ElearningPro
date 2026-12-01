@@ -1,21 +1,10 @@
-"use client"
-
-import dynamic from "next/dynamic"
-import Link from "next/link"
-import { useTranslations } from "next-intl"
-import { ArrowRight, CheckCheck, MessageCircle, Wallet } from "lucide-react"
+import Image from "next/image"
+import { getTranslations } from "next-intl/server"
 import { Button } from "@/components/ui/button"
-import { AuroraBackground } from "@/components/motion/aurora-background"
-import { Magnetic } from "@/components/motion/magnetic"
-import { Parallax } from "@/components/motion/parallax"
-import { Reveal } from "@/components/motion/reveal"
-import { TextReveal } from "@/components/motion/text-reveal"
-import { AttendanceVisual } from "@/components/home/feature-visuals"
+import { ResponsiveShot } from "@/components/marketing/responsive-shot"
+import { PHOTOS, SCREENSHOTS } from "@/lib/site-images"
 import { TEACHER_PLAN } from "@/lib/pricing"
 import { whatsappUrl } from "@/lib/site-config"
-
-// Canvas effect: separate chunk, desktop only (the component also checks at runtime).
-const Particles = dynamic(() => import("@/components/motion/particles").then((m) => m.Particles), { ssr: false })
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -25,98 +14,60 @@ function WhatsAppIcon({ className }: { className?: string }) {
   )
 }
 
-export function HeroSection() {
-  const t = useTranslations("landing.hero")
-
-  const chips = [
-    { icon: MessageCircle, label: t("chipReport") },
-    { icon: Wallet, label: t("chipFees") },
-    { icon: CheckCheck, label: t("chipExam") },
-  ]
+/**
+ * Hero: the approved headline, "request a demo" as the primary action and
+ * WhatsApp as the secondary one. The visual is a documentary photo once one
+ * is supplied (lib/site-images.ts), otherwise the real teacher dashboard.
+ */
+export async function HeroSection() {
+  const t = await getTranslations("landing.hero")
+  const photo = PHOTOS.classroom
 
   return (
-    <section className="relative overflow-hidden py-16 md:py-24 lg:py-28">
-      <AuroraBackground />
-      <div aria-hidden="true" className="bg-grid-brand bg-grid-fade pointer-events-none absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 hidden lg:block">
-        <Particles />
-      </div>
+    <section className="border-b">
+      <div className="container grid gap-10 py-12 md:py-16 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-14 lg:py-20">
+        <div>
+          <p className="eyebrow mb-5">{t("badge")}</p>
 
-      <div className="container">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="text-center lg:text-start">
-            <Reveal y={16} duration={0.7}>
-              <span className="eyebrow mx-auto mb-6 lg:mx-0">{t("badge")}</span>
-            </Reveal>
+          {/* Exact approved headline: main clause large, what it covers beneath */}
+          <h1>
+            <span className="block text-balance text-[2rem] font-bold leading-[1.25] text-primary sm:text-5xl lg:text-[3.4rem]">
+              {t("titleMain")}
+            </span>
+            <span className="mt-4 block text-balance text-lg font-semibold leading-snug text-foreground/80 sm:text-2xl">
+              {t("titleSub")}
+            </span>
+          </h1>
 
-            {/* Exact headline copy: main clause large, the list of what it covers beneath */}
-            <h1 className="mb-6 text-balance">
-              <TextReveal
-                as="span"
-                text={t("titleMain")}
-                wordClassName="gradient-text"
-                delay={0.1}
-                className="block text-4xl font-extrabold leading-[1.3] md:text-5xl lg:text-[3.25rem]"
-              />
-              <TextReveal
-                as="span"
-                text={t("titleSub")}
-                delay={0.5}
-                className="mt-3 block text-xl font-semibold leading-relaxed text-foreground/85 md:text-2xl"
-              />
-            </h1>
-
-            <Reveal y={18} delay={0.7} duration={0.8}>
-              <div className="flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
-                <Magnetic>
-                  <Button size="xl" variant="gradient" className="w-full shadow-glow-lg sm:w-auto" asChild>
-                    <Link href="/register?role=instructor">
-                      {t("ctaTeacher")}
-                      <ArrowRight className="h-5 w-5 rtl:rotate-180" />
-                    </Link>
-                  </Button>
-                </Magnetic>
-                <Magnetic>
-                  <Button
-                    size="xl"
-                    className="btn-shine w-full bg-[#25D366] text-white shadow-sm hover:bg-[#1fb857] sm:w-auto"
-                    asChild
-                  >
-                    <a href={whatsappUrl(t("whatsappMessage"))} target="_blank" rel="noopener noreferrer">
-                      <WhatsAppIcon className="!size-5" />
-                      {t("ctaWhatsapp")}
-                    </a>
-                  </Button>
-                </Magnetic>
-              </div>
-              <p className="mt-4 text-sm font-medium text-muted-foreground">{t("trialNote", { days: TEACHER_PLAN.trialDays })}</p>
-            </Reveal>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button asChild size="xl" variant="warm" className="w-full sm:w-auto">
+              <a href="#demo">{t("ctaDemo")}</a>
+            </Button>
+            <Button asChild size="xl" variant="outline" className="w-full border-primary/30 text-primary sm:w-auto">
+              <a href={whatsappUrl(t("whatsappMessage"))} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon className="!size-5" />
+                {t("ctaWhatsapp")}
+              </a>
+            </Button>
           </div>
+          <p className="mt-4 text-sm font-medium text-muted-foreground">{t("trialNote", { days: TEACHER_PLAN.trialDays })}</p>
+        </div>
 
-          {/* Visual: a session sheet with floating feature chips (desktop) */}
-          <Reveal y={36} delay={0.3} duration={1.1} className="relative hidden lg:block">
-            <div className="relative mx-auto max-w-md">
-              <div aria-hidden="true" className="absolute inset-4 rotate-3 rounded-[2rem] bg-gradient-to-br from-indigo-500/25 via-violet-500/20 to-fuchsia-500/20 blur-xl" />
-              <div className="animate-float-slow relative">
-                <AttendanceVisual compact />
-              </div>
-              {chips.map(({ icon: Icon, label }, i) => {
-                const spots = ["-start-10 top-[12%]", "-end-8 top-[44%]", "start-8 -bottom-6"]
-                return (
-                  <Parallax key={label} distance={i === 1 ? 90 : 50} className={`absolute ${spots[i]}`}>
-                    <div className={i % 2 ? "animate-float" : "animate-float-slow"}>
-                      <div className="glass-card flex items-center gap-3 rounded-2xl px-4 py-3 shadow-elevated">
-                        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-sm">
-                          <Icon className="h-5 w-5" aria-hidden="true" />
-                        </span>
-                        <span className="pe-1 text-sm font-semibold">{label}</span>
-                      </div>
-                    </div>
-                  </Parallax>
-                )
-              })}
-            </div>
-          </Reveal>
+        <div>
+          {photo ? (
+            <Image
+              src={photo.src}
+              width={photo.width}
+              height={photo.height}
+              alt={photo.alt}
+              priority
+              sizes="(min-width: 1024px) 560px, 100vw"
+              className="h-auto w-full rounded-2xl object-cover"
+              style={{ aspectRatio: photo.ratio }}
+            />
+          ) : (
+            <ResponsiveShot shot={SCREENSHOTS.teacherDashboard} priority />
+          )}
         </div>
       </div>
     </section>

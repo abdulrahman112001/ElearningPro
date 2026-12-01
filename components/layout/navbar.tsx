@@ -337,8 +337,8 @@ export function Navbar() {
               <Button variant="ghost" className="h-9 rounded-full px-4" asChild>
                 <Link href="/login">{t("auth.login")}</Link>
               </Button>
-              <Button className="h-9 rounded-full px-4 shadow-sm shadow-primary/25" asChild>
-                <Link href="/register?role=instructor">{t("auth.tryAsTeacher")}</Link>
+              <Button variant="warm" className="h-9 rounded-full px-4" asChild>
+                <Link href="/#demo">{t("auth.requestDemo")}</Link>
               </Button>
             </div>
           )}
@@ -420,8 +420,8 @@ export function Navbar() {
                 <Button variant="outline" asChild>
                   <Link href="/login">{t("auth.login")}</Link>
                 </Button>
-                <Button asChild>
-                  <Link href="/register?role=instructor">{t("auth.tryAsTeacher")}</Link>
+                <Button variant="warm" asChild>
+                  <Link href="/#demo" onClick={() => setIsMenuOpen(false)}>{t("auth.requestDemo")}</Link>
                 </Button>
               </div>
             )}

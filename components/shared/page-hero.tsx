@@ -1,5 +1,4 @@
 import * as React from "react"
-import { AuroraBackground } from "@/components/motion/aurora-background"
 import { Reveal } from "@/components/motion/reveal"
 import { TextReveal } from "@/components/motion/text-reveal"
 import { cn } from "@/lib/utils"
@@ -22,9 +21,7 @@ interface PageHeroProps {
 export function PageHero({ title, description, eyebrow, align = "start", children, className }: PageHeroProps) {
   const center = align === "center"
   return (
-    <section className={cn("relative overflow-hidden py-12 md:py-16", className)}>
-      <AuroraBackground />
-      <div aria-hidden="true" className="bg-grid-brand bg-grid-fade pointer-events-none absolute inset-0 -z-10" />
+    <section className={cn("border-b bg-secondary/50 py-12 md:py-16", className)}>
       <div className="container">
         <div className={cn("max-w-3xl", center && "mx-auto text-center")}>
           {eyebrow && (

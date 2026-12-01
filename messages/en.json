@@ -167,7 +167,8 @@
     "accountBlocked": "This account has been blocked. Please contact support.",
     "tooManyAttempts": "Too many failed attempts. Try again in 15 minutes.",
     "instructorApplicationNote": "After creating your account you will complete your instructor application (personal details, teaching experience and qualifications). Our team reviews it within 1-3 working days; once approved you can create courses.",
-    "tryAsTeacher": "Try as a teacher"
+    "tryAsTeacher": "Try as a teacher",
+    "requestDemo": "Request a demo"
   },
   "hero": {
     "badge": "The Leading Arabic Platform for Online Learning",
@@ -5157,7 +5158,8 @@
       "late": "Overdue",
       "chipReport": "Parent report",
       "chipFees": "Fees",
-      "chipExam": "Auto-grading"
+      "chipExam": "Auto-grading",
+      "ctaDemo": "Request a demo"
     },
     "attendance": {
       "eyebrow": "Attendance and fees",
@@ -5222,6 +5224,78 @@
       "title": "Ready to run your center from one place?",
       "subtitle": "Start a free {days}-day trial and see the difference in the first week",
       "pricing": "See pricing"
+    },
+    "stats": {
+      "centers": "centers on the platform",
+      "students": "registered students",
+      "examsGraded": "exams graded automatically"
+    },
+    "savings": {
+      "eyebrow": "The comparison",
+      "title": "How much does it save you?",
+      "desc": "Compare running your center the traditional way with one subscription.",
+      "colItem": "Item",
+      "colOld": "Traditional way",
+      "colNew": "With us",
+      "accountant": "Part-time accountant",
+      "accountantOld": "{amount} EGP / month",
+      "accountantNew": "Built in: fees and receipts are automatic",
+      "registers": "Attendance and fee registers",
+      "registersOld": "Paper that gets lost and mixed up",
+      "registersNew": "QR attendance and a saved fee record",
+      "followup": "Parent follow-up",
+      "followupOld": "WhatsApp messages typed by hand",
+      "followupNew": "An automatic weekly WhatsApp report",
+      "total": "Monthly total",
+      "totalOld": "{amount} EGP and up",
+      "totalNew": "{price} EGP",
+      "saving": "Save at least {saving} EGP every month",
+      "note": "The accountant line uses a salary of {amount} EGP a month. Adjust the numbers to your real costs."
+    },
+    "inside": {
+      "eyebrow": "See it from inside",
+      "title": "Three real screens from the system",
+      "desc": "The same screens you, the parent and the student see after signing up.",
+      "tabsLabel": "Choose a screen",
+      "teacher": "Teacher",
+      "parent": "Parent",
+      "student": "Student",
+      "teacherCaption": "Teacher dashboard: students, average grade, overdue fees and quick actions at a glance.",
+      "parentCaption": "Parent dashboard: each child's data and the weekly report sent to WhatsApp.",
+      "studentCaption": "Student dashboard: points, level, streak and homework.",
+      "demoNote": "Screens are from the live version with demo data."
+    },
+    "objections": {
+      "eyebrow": "Before you decide",
+      "title": "Questions we hear often",
+      "q1": "My teachers are not computer people?",
+      "a1": "We set up the accounts and train the teachers ourselves, step by step. If a teacher uses WhatsApp, they can use the platform.",
+      "q2": "Where are my data and my students' data?",
+      "a2": "Your center and student data live on secured cloud servers, visible only to you and whoever you give access. We do not sell or share it.",
+      "q3": "And if I don't like it?",
+      "a3": "Cancel any time, with no contract and no commitment."
+    },
+    "founder": {
+      "eyebrow": "A note from the founder",
+      "title": "Why I built this",
+      "body": "Centers and teachers spend hours on registers, accounts and parent follow-up instead of teaching. I built this platform so that work happens by itself. This is not a big company talking from far away: I am the one you message on WhatsApp, and I am the one who sets up your center. Try it for {days} days, and if it does not help, tell me why."
+    },
+    "demo": {
+      "title": "Request a demo",
+      "desc": "Leave your details and we will call to show you the platform on your own center.",
+      "name": "Name",
+      "phone": "Mobile number",
+      "center": "Center or subject (optional)",
+      "submit": "Request a demo",
+      "sending": "Sending",
+      "nameRequired": "Enter your name",
+      "phoneInvalid": "Enter a valid mobile number",
+      "successTitle": "We got your request",
+      "successDesc": "We will call you soon on your number.",
+      "error": "Something went wrong. Try again or message us on WhatsApp.",
+      "privacy": "We only use your details to contact you about the demo.",
+      "whatsappMessage": "Hello, I am {name} ({center}), my number is {phone}. I would like a demo of the platform.",
+      "orWhatsapp": "Or message us directly"
     }
   },
   "teacherPricing": {

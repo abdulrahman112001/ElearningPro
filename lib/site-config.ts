@@ -26,3 +26,21 @@ export const SOCIAL_LINKS = [
   { key: "twitter", label: "X (Twitter)", url: process.env.NEXT_PUBLIC_SOCIAL_TWITTER ?? "" },
   { key: "linkedin", label: "LinkedIn", url: process.env.NEXT_PUBLIC_SOCIAL_LINKEDIN ?? "" },
 ].filter((s) => s.url.startsWith("http"))
+
+/**
+ * "اطلب ديمو" form endpoint (e.g. a Formspree/Make/Zapier webhook or your own API).
+ * It receives a JSON POST: { name, phone, center, source }.
+ * TODO(owner): set NEXT_PUBLIC_DEMO_FORM_ENDPOINT. Until then the form opens WhatsApp
+ * with the details pre-filled, so no request is ever lost.
+ */
+export const DEMO_FORM_ENDPOINT = process.env.NEXT_PUBLIC_DEMO_FORM_ENDPOINT ?? ""
+
+/**
+ * Founder note. TODO(owner): name, role and photo. The signature and photo are
+ * only rendered once they are set. Photo: /public/images/photos/founder.webp.
+ */
+export const FOUNDER: { name: string; role: string; photo: { src: string; alt: string } | null } = {
+  name: "", // TODO(owner): your name
+  role: "", // TODO(owner): e.g. "مؤسس المنصة"
+  photo: null, // TODO(owner): { src: "/images/photos/founder.webp", alt: "..." }
+}
