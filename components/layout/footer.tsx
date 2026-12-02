@@ -20,7 +20,7 @@ export function Footer() {
   const quickLinks = [
     { href: "/#features", label: t("navigation.features") },
     { href: "/#savings", label: t("landing.savings.title") },
-    { href: "/#inside", label: t("landing.inside.title") },
+    { href: "/#inside", label: t("landing.inside.eyebrow") },
     { href: "/pricing", label: t("navigation.pricing") },
     { href: "/about", label: t("navigation.about") },
   ]
