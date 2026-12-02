@@ -9,7 +9,6 @@ import { ObjectionsSection } from "@/components/home/objections-section"
 import { StudentsLinkSection } from "@/components/home/students-link-section"
 import { FounderNote } from "@/components/home/founder-note"
 import { DemoSection } from "@/components/home/demo-section"
-import { ParentReportVideoSlot } from "@/components/home/video-slot"
 import { ResponsiveShot } from "@/components/marketing/responsive-shot"
 import { SCREENSHOTS } from "@/lib/site-images"
 
@@ -61,12 +60,11 @@ export default async function HomePage() {
             width={SCREENSHOTS.whatsappReport.width}
             height={SCREENSHOTS.whatsappReport.height}
             alt={SCREENSHOTS.whatsappReport.alt}
-            sizes="(min-width: 1024px) 340px, 80vw"
+            sizes="(min-width: 1024px) 380px, 85vw"
             loading="lazy"
-            className="mx-auto h-auto w-full max-w-[20rem]"
+            className="mx-auto h-auto w-full max-w-[21rem]"
           />
         }
-        extra={<ParentReportVideoSlot />}
       />
       <FeatureSection
         id="gamification"

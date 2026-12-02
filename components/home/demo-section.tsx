@@ -1,10 +1,12 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { CheckCircle2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { DEMO_FORM_ENDPOINT, whatsappUrl } from "@/lib/site-config"
+import { PHOTOS } from "@/lib/site-images"
 
 type Status = "idle" | "sending" | "success" | "error"
 
@@ -18,6 +20,7 @@ const PHONE_RE = /^\+?[\d\s-]{10,16}$/
  */
 export function DemoSection() {
   const t = useTranslations("landing.demo")
+  const photo = PHOTOS.parentWhatsapp
   const [status, setStatus] = useState<Status>("idle")
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({})
 
@@ -62,6 +65,18 @@ export function DemoSection() {
     <section id="demo" className="scroll-mt-16 bg-primary text-primary-foreground">
       <div className="container grid items-center gap-8 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
         <div>
+          {photo && (
+            <Image
+              src={photo.src}
+              width={photo.width}
+              height={photo.height}
+              alt={photo.alt}
+              sizes="(min-width: 1024px) 520px, 100vw"
+              loading="lazy"
+              className="mb-7 h-44 w-full rounded-xl object-cover sm:h-56 lg:h-52"
+              style={{ aspectRatio: photo.ratio }}
+            />
+          )}
           <h2 className="mb-3 text-balance text-3xl font-bold sm:text-4xl">{t("title")}</h2>
           <p className="text-lg leading-relaxed text-primary-foreground/85">{t("desc")}</p>
           <a

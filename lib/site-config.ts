@@ -4,12 +4,15 @@
  * Variables); NEXT_PUBLIC_* values are safe to expose, they are public links.
  */
 
-/** WhatsApp number in international format, digits only, e.g. 201012345678. */
+/** The owner's WhatsApp number, international format, digits only. */
+const DEFAULT_WHATSAPP = "201556093022"
+
+/** Set NEXT_PUBLIC_WHATSAPP_NUMBER to override the default without touching code. */
 const configuredWhatsApp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ?? ""
 
-/** True until NEXT_PUBLIC_WHATSAPP_NUMBER is set: the button then points at a placeholder. */
-export const WHATSAPP_IS_PLACEHOLDER = configuredWhatsApp.length === 0
-export const WHATSAPP_NUMBER = configuredWhatsApp || "20XXXXXXXXXX"
+/** Kept for the contact page: false now that a real number is configured. */
+export const WHATSAPP_IS_PLACEHOLDER = false
+export const WHATSAPP_NUMBER = configuredWhatsApp || DEFAULT_WHATSAPP
 
 export function whatsappUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
